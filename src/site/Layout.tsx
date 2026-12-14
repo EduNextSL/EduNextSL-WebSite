@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 
 import Footer from "../components/Footer";
 import Header from "../components/Header";
+import ChatWidget from "./ChatWidget";
 import "./site.css";
 
 /** Header, page and footer for every website page except the legal pages (they have their own). */
@@ -36,6 +37,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <ChatWidget />
     </div>
   );
 }

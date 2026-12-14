@@ -119,6 +119,37 @@ async function get<T>(path: string, params: Params = {}, signal?: AbortSignal): 
   return body.data;
 }
 
+/** A message from the website chat, answered by the team by email or phone. */
+export type WebsiteMessage = { name: string; email: string; phone: string; message: string };
+
+/** Why a message was not sent, in words for the visitor. */
+export class SendError extends Error {}
+
+async function sendMessage(body: WebsiteMessage): Promise<{ reference: string | null }> {
+  let response: Response;
+  try {
+    response = await fetch(`${API_URL}/messages/`, {
+      method: "POST",
+      headers: { Accept: "application/json", "Content-Type": "application/json" },
+      credentials: "omit",
+      body: JSON.stringify({ ...body, website: "" }),
+    });
+  } catch {
+    throw new SendError("We could not reach EduNext SL. Check your connection and try again.");
+  }
+  const data = (await response.json().catch(() => null)) as
+    | { data?: { reference: string | null }; message?: string; errors?: Record<string, string[]> }
+    | null;
+  if (response.ok && data?.data) return data.data;
+  if (response.status === 503 && data?.message) throw new SendError(data.message);
+  if (response.status === 429) throw new SendError("You have sent a lot of messages. Please try again in an hour.");
+  if (response.status === 400 && data?.errors) {
+    const first = Object.values(data.errors).flat()[0];
+    if (first) throw new SendError(first);
+  }
+  throw new SendError("Your message was not sent. Please try again in a moment.");
+}
+
 const id = (value: string) => encodeURIComponent(value);
 
 export const api = {
@@ -136,4 +167,5 @@ export const api = {
   opportunity: async (opportunityId: string, signal?: AbortSignal) =>
     (await get<{ opportunity: OpportunityDetail }>(`/opportunities/${id(opportunityId)}/`, {}, signal)).opportunity,
   pastPapers: (signal?: AbortSignal) => get<PastPaperSummary>("/past-papers/summary/", {}, signal),
+  sendMessage,
 };
