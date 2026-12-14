@@ -1,60 +1,39 @@
 import "./App.css";
-import React, { useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
 
-import Header from "./components/Header";
-import Hero from "./components/Hero";
-import FeatureStrip from "./components/FeatureStrip";
-import TopResources from "./components/ResourceFavorites";
-import AboutSection from "./components/AboutSection";
-// import ResourceFavorites from "./components/ResourceFavorites";
-import WhatToExpect from "./components/WhatToExpect";
-import Testimonials from "./components/Testimonials";
-import Footer from "./components/Footer";
-import TermsAndConditions from "./components/TermsAndConditions";
-import PrivacyPolicy from "./components/PrivacyPolicy";
-import DataDeletion from "./components/DataDeletion";
-
-function Home() {
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-          }
-        });
-      },
-      { threshold: 0.15 },
-    );
-
-    const elements = document.querySelectorAll(".reveal");
-    elements.forEach((element) => observer.observe(element));
-
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div>
-      <Header />
-      <Hero />
-      <FeatureStrip />
-      <TopResources /> {/* Updated component tag */}
-      <WhatToExpect />
-      <AboutSection />
-      <Testimonials />
-      <Footer />
-    </div>
-  );
-}
+import Layout from "./site/Layout";
+import HomePage from "./site/pages/HomePage";
+import CoursesPage from "./site/pages/CoursesPage";
+import CourseDetailPage from "./site/pages/CourseDetailPage";
+import TutorsPage from "./site/pages/TutorsPage";
+import TutorDetailPage from "./site/pages/TutorDetailPage";
+import BecomeTutorPage from "./site/pages/BecomeTutorPage";
+import PastPapersPage from "./site/pages/PastPapersPage";
+import OpportunitiesPage from "./site/pages/OpportunitiesPage";
+import OpportunityDetailPage from "./site/pages/OpportunityDetailPage";
+import NotFoundPage from "./site/pages/NotFoundPage";
+import PrivacyPolicyPage from "./site/pages/legal/PrivacyPolicyPage";
+import TermsPage from "./site/pages/legal/TermsPage";
+import DataDeletionPage from "./site/pages/legal/DataDeletionPage";
 
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/terms" element={<TermsAndConditions />} />
-      <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-      <Route path="/data-deletion" element={<DataDeletion />} />
+      <Route element={<Layout />}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/courses" element={<CoursesPage />} />
+        <Route path="/courses/:courseId" element={<CourseDetailPage />} />
+        <Route path="/tutors" element={<TutorsPage />} />
+        <Route path="/tutors/:tutorId" element={<TutorDetailPage />} />
+        <Route path="/become-a-tutor" element={<BecomeTutorPage />} />
+        <Route path="/past-papers" element={<PastPapersPage />} />
+        <Route path="/opportunities" element={<OpportunitiesPage />} />
+        <Route path="/opportunities/:opportunityId" element={<OpportunityDetailPage />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
+        <Route path="/data-deletion" element={<DataDeletionPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
     </Routes>
   );
 }

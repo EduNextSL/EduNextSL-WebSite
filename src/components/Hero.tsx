@@ -36,7 +36,7 @@ export default function Hero() {
 
 				.ep-hero-title {
 					margin: 0 0 16px;
-					font-family: 'Inter', sans-serif;
+					font-family: 'Plus Jakarta Sans', sans-serif;
 					font-size: clamp(2.0rem, 2.1vw, 2rem);
 					line-height: 1.2;
 					letter-spacing: -1px;
@@ -275,8 +275,8 @@ export default function Hero() {
             applications on your tablet, and browse urgent internships on your
             phone all with a single account.
           </p>
-          <a className="ep-hero-cta" href="#guidelines">
-            Get Started
+          <a className="ep-hero-cta" href="/courses">
+            Explore courses
           </a>
         </div>
 

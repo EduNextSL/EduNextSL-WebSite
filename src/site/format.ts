@@ -1,0 +1,46 @@
+import type { CourseCard } from "./api";
+
+const money = (amount: string, currency: string) => {
+  const value = Number(amount);
+  return `${currency} ${value.toLocaleString("en-GB", { minimumFractionDigits: value % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
+};
+
+export const priceLabel = (course: Pick<CourseCard, "is_free" | "price" | "currency">) =>
+  course.is_free ? "Free" : money(course.price, course.currency);
+
+export const dateLabel = (value: string | null | undefined) =>
+  value ? new Date(`${value}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
+
+export const initials = (name: string) =>
+  name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]!.toUpperCase()).join("");
+
+// --- Opportunity dates (worded as in the EduNext SL app) ---
+
+const DAY = 24 * 60 * 60 * 1000;
+const shortDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+/** A YYYY-MM-DD calendar date at UTC midnight, or null. */
+function utcDay(value: string | null | undefined) {
+  const match = value ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(value) : null;
+  return match ? Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])) : null;
+}
+
+/** "25 Dec 2026"; calendar dates never shift a day across time zones. */
+export const calendarDate = (value: string | null | undefined) => {
+  const time = utcDay(value);
+  return time === null ? "" : shortDate.format(new Date(time));
+};
+
+/** The deadline as the app words it: "Closes today", "Closes in 3 days" (soon), "Closes on …". */
+export function deadlineInfo(deadline: string) {
+  const date = calendarDate(deadline);
+  const time = utcDay(deadline);
+  if (time === null) return { date, text: "Deadline not stated", soon: false };
+  const now = new Date();
+  const days = Math.round((time - Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())) / DAY);
+  if (days < 0) return { date, text: `Closed on ${date}`, soon: false };
+  if (days === 0) return { date, text: "Closes today", soon: true };
+  if (days === 1) return { date, text: "Closes tomorrow", soon: true };
+  if (days <= 7) return { date, text: `Closes in ${days} days`, soon: true };
+  return { date, text: `Closes on ${date}`, soon: false };
+}

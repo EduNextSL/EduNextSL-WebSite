@@ -1,0 +1,173 @@
+import { useState, type ReactNode } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowRight, BarChart3, Briefcase, CalendarDays, Clock, MapPin, Monitor, Star, UserRound, Users } from "lucide-react";
+
+import type { CourseCard, OpportunityCard, TutorCard } from "./api";
+import { CourseMedia, Stars, VideoDialog } from "./courseVisuals";
+import { OpportunityBanner } from "./opportunityVisuals";
+import { deadlineInfo, initials, priceLabel } from "./format";
+import { useTitle } from "./hooks";
+
+const crumbNames: Record<string, string> = {
+  courses: "Courses", tutors: "Tutors", "past-papers": "Past papers", opportunities: "Opportunities", "become-a-tutor": "Become a tutor",
+};
+
+export function PageHero({ eyebrow, title, children, actions }: { eyebrow: string; title: string; children?: ReactNode; actions?: ReactNode }) {
+  const here = crumbNames[useLocation().pathname.split("/")[1]] ?? title;
+  return (
+    <section className="ws-hero">
+      <div className="ws-wrap">
+        <nav className="ws-crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link> <span aria-hidden="true">›</span> <span aria-current="page">{here}</span></nav>
+        <p className="ws-eyebrow">{eyebrow}</p>
+        <h1>{title}</h1>
+        {children && <div className="ws-hero-text">{children}</div>}
+        {actions && <div className="ws-hero-actions">{actions}</div>}
+      </div>
+    </section>
+  );
+}
+
+export function Loading({ label = "Loading…", cards = 6 }: { label?: string; cards?: number }) {
+  return (
+    <div role="status" aria-label={label} className="ws-grid">
+      {Array.from({ length: cards }, (_, index) => <div key={index} className="ws-card ws-skeleton" aria-hidden="true" />)}
+    </div>
+  );
+}
+
+export function ErrorState({ message, onRetry }: { message: string; onRetry: () => void }) {
+  return (
+    <div role="alert" className="ws-notice ws-notice-error">
+      <p>{message}</p>
+      <button type="button" className="ws-btn ws-btn-outline" onClick={onRetry}>Try again</button>
+    </div>
+  );
+}
+
+export function Empty({ title, children }: { title: string; children?: ReactNode }) {
+  return (
+    <div className="ws-notice">
+      <p className="ws-notice-title">{title}</p>
+      {children}
+    </div>
+  );
+}
+
+export function NotFound({ what, back, backLabel }: { what: string; back: string; backLabel: string }) {
+  useTitle(`${what} not found`);
+  return (
+    <section className="ws-section">
+      <div className="ws-wrap ws-center">
+        <p className="ws-eyebrow">Not found</p>
+        <h1 className="ws-h1-dark">This {what.toLowerCase()} is not available</h1>
+        <p className="ws-muted">It may have closed, or been taken down by EduNext SL.</p>
+        <Link to={back} className="ws-btn">{backLabel}</Link>
+      </div>
+    </section>
+  );
+}
+
+export function Pagination({ page, totalPages, onPage }: { page: number; totalPages: number; onPage: (page: number) => void }) {
+  if (totalPages <= 1) return null;
+  return (
+    <nav className="ws-pagination" aria-label="Pages">
+      <button type="button" className="ws-btn ws-btn-outline" disabled={page <= 1} onClick={() => onPage(page - 1)}>Previous</button>
+      <span>Page {page} of {totalPages}</span>
+      <button type="button" className="ws-btn ws-btn-outline" disabled={page >= totalPages} onClick={() => onPage(page + 1)}>Next</button>
+    </nav>
+  );
+}
+
+export function Rating({ average, count }: { average: number | null; count: number }) {
+  if (average === null || count === 0) return <span className="ws-new">New</span>;
+  return (
+    <span className="ws-rating" aria-label={`Rated ${average.toFixed(1)} out of 5 by ${count} ${count === 1 ? "student" : "students"}`}>
+      <Star size={14} fill="currentColor" aria-hidden="true" /> {average.toFixed(1)} <span className="ws-muted">({count})</span>
+    </span>
+  );
+}
+
+export function CourseTile({ course }: { course: CourseCard }) {
+  const [playing, setPlaying] = useState(false);
+  const href = `/courses/${course.id}`;
+  const { average, count } = course.rating;
+  const rated = average !== null && count > 0;
+  const by = course.tutor?.name ?? course.provider ?? "EduNext SL";
+  return (
+    <article className="ws-card ws-course">
+      <div className="ws-course-media"><CourseMedia course={course} onPlay={() => setPlaying(true)} /></div>
+      <div className="ws-course-body">
+        <h3>
+          <Link to={href} className="ws-stretch" aria-label={`${course.title}, ${course.course_type_label}${course.bestseller ? ", bestseller" : ""}. View details and enrolment.`}>{course.title}</Link>
+        </h3>
+        <p className="ws-course-summary">{course.subtitle || course.summary}</p>
+        <p className="ws-course-tutor"><UserRound size={15} aria-hidden="true" /> {by}</p>
+        <p className="ws-course-rating">
+          {rated ? (
+            <span aria-label={`Rated ${average.toFixed(1)} out of 5 by ${count} ${count === 1 ? "student" : "students"}`}>
+              <strong>{average.toFixed(1)}</strong> <Stars value={average} size={14} /> <span className="ws-muted">({count.toLocaleString("en-GB")})</span>
+            </span>
+          ) : (
+            <span className="ws-course-new">New course</span>
+          )}
+        </p>
+        <p className="ws-course-facts">
+          {course.duration && <span><Clock size={15} aria-hidden="true" /> {course.duration}</span>}
+          {course.student_count > 0 && <span><Users size={15} aria-hidden="true" /> {course.student_count.toLocaleString("en-GB")} {course.student_count === 1 ? "student" : "students"}</span>}
+          {course.level && <span><BarChart3 size={15} aria-hidden="true" /> {course.level}</span>}
+        </p>
+      </div>
+      <div className="ws-course-foot">
+        <span className={`ws-course-price${course.is_free ? " ws-free" : ""}`}>{priceLabel(course)}</span>
+        <span className="ws-enrol" aria-hidden="true">Enrol <ArrowRight size={16} /></span>
+      </div>
+      <VideoDialog course={playing ? course : null} onClose={() => setPlaying(false)} />
+    </article>
+  );
+}
+
+export function TutorTile({ tutor }: { tutor: TutorCard }) {
+  return (
+    <article className="ws-card ws-tutor">
+      <span className="ws-avatar" aria-hidden="true">{initials(tutor.name)}</span>
+      <h3><Link to={`/tutors/${tutor.id}`}>{tutor.name}</Link></h3>
+      {tutor.subject && <p className="ws-eyebrow-dark">{tutor.subject}</p>}
+      {tutor.qualification && <p className="ws-small ws-muted">{tutor.qualification}</p>}
+      <p className="ws-small ws-tutor-stats">
+        {tutor.experience_years > 0 && <span>{tutor.experience_years} {tutor.experience_years === 1 ? "year" : "years"} teaching</span>}
+        <span>{tutor.course_count} {tutor.course_count === 1 ? "course" : "courses"}</span>
+      </p>
+      <Link to={`/tutors/${tutor.id}`} className="ws-tutor-link" aria-label={`View ${tutor.name}'s profile`}>View profile <ArrowRight size={15} aria-hidden="true" /></Link>
+    </article>
+  );
+}
+
+export function OpportunityTile({ item }: { item: OpportunityCard }) {
+  const deadline = deadlineInfo(item.deadline);
+  const workMode = item.work_mode && item.work_mode !== "not_applicable" ? item.work_mode_label : "";
+  return (
+    <article className="op-card">
+      <OpportunityBanner item={item} className="op-card-banner" />
+      <div className="op-card-body">
+        <div className="op-chips">
+          <span className="op-chip">{item.category_label}</span>
+          {item.featured && <span className="op-chip op-chip-gold"><Star size={13} aria-hidden="true" /> Featured</span>}
+        </div>
+        <h3>
+          <Link to={`/opportunities/${item.id}`} className="ws-stretch" aria-label={`${item.title}, view details`}>{item.title}</Link>
+        </h3>
+        {item.organisation && <p className="op-org">{item.organisation}</p>}
+        <ul className="op-facts">
+          {item.location && <li><MapPin size={15} aria-hidden="true" /><span><span className="ws-sr">Location: </span>{item.location}</span></li>}
+          {workMode && <li><Monitor size={15} aria-hidden="true" /><span><span className="ws-sr">Work mode: </span>{workMode}</span></li>}
+          <li>
+            <CalendarDays size={15} aria-hidden="true" />
+            <span><strong>Deadline:</strong> {deadline.date}{deadline.soon && <span className="op-soon">{deadline.text}</span>}</span>
+          </li>
+          {item.application_method_label && <li><Briefcase size={15} aria-hidden="true" /><span><span className="ws-sr">How to apply: </span>{item.application_method_label}</span></li>}
+        </ul>
+        <p className="op-view" aria-hidden="true">View details <ArrowRight size={16} /></p>
+      </div>
+    </article>
+  );
+}

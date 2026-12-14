@@ -1,157 +1,84 @@
 import { Link } from "react-router-dom";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { FaFacebookF, FaInstagram, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
+
+import { appLink, CONTACT, SOCIAL } from "../site/config";
+import "../site/theme.css";
+
+const social = [
+  { href: SOCIAL.facebook, label: "Facebook", icon: FaFacebookF },
+  { href: SOCIAL.linkedin, label: "LinkedIn", icon: FaLinkedinIn },
+  { href: SOCIAL.instagram, label: "Instagram", icon: FaInstagram },
+  { href: SOCIAL.x, label: "X", icon: FaXTwitter },
+].filter((item) => item.href);
 
 export default function Footer() {
   return (
-    <footer className="ep-site-footer">
-      <style>{`
-        .ep-site-footer {
-          background: #20264d;
-          color: #e8ebfa;
-          padding: 48px 24px 20px;
-          text-align: left;
-        }
-
-        .ep-site-footer-inner {
-          width: min(1180px, 100%);
-          margin: 0 auto;
-        }
-
-        .ep-site-footer-grid {
-          display: grid;
-          grid-template-columns: 1.5fr 1fr 1fr;
-          gap: 48px;
-          padding-bottom: 36px;
-        }
-
-        .ep-site-footer-brand {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          margin-bottom: 16px;
-          color: #fff;
-          font-size: 19px;
-          font-weight: 750;
-        }
-
-        .ep-site-footer-brand img {
-          width: 48px;
-          height: 48px;
-          border-radius: 50%;
-          object-fit: cover;
-        }
-
-        .ep-site-footer-description {
-          max-width: 390px;
-          color: #c5cbe4;
-          font-size: 15px;
-          line-height: 1.7;
-        }
-
-        .ep-site-footer-title {
-          margin: 0 0 16px;
-          color: #fff;
-          font-size: 16px;
-          font-weight: 700;
-        }
-
-        .ep-site-footer-links,
-        .ep-site-footer-links {
-          flex-direction: column;
-          gap: 10px;
-        }
-
-        .ep-site-footer a {
-          color: #c5cbe4;
-          font-size: 14px;
-          text-decoration: none;
-          transition: color 0.2s ease;
-        }
-
-        .ep-site-footer a:hover {
-          color: #fff;
-        }
-
-        .ep-site-footer-bottom {
-          display: flex;
-          justify-content: space-between;
-          gap: 16px;
-          border-top: 1px solid rgba(255, 255, 255, 0.16);
-          padding-top: 18px;
-          color: #c5cbe4;
-          font-size: 13px;
-        }
-
-        @media (max-width: 700px) {
-          .ep-site-footer-grid {
-            grid-template-columns: 1fr 1fr;
-            gap: 32px 24px;
-          }
-
-          .ep-site-footer-about {
-            grid-column: 1 / -1;
-          }
-
-          .ep-site-footer-bottom {
-            flex-direction: column;
-          }
-        }
-
-        @media (max-width: 420px) {
-          .ep-site-footer-grid {
-            grid-template-columns: 1fr;
-          }
-
-          .ep-site-footer-about {
-            grid-column: auto;
-          }
-        }
-      `}</style>
-      <div className="ep-site-footer-inner">
-        <div className="ep-site-footer-grid">
-          <section className="ep-site-footer-about">
-            <div className="ep-site-footer-brand">
-              <img src="/edunextsl.jpg" alt="" />
-              <span>EduNext SL</span>
-            </div>
-            <p className="ep-site-footer-description">
-              Helping students across Sierra Leone prepare for exams, find
-              learning resources, and discover new opportunities.
-            </p>
+    <footer className="lp-footer" id="contact">
+      <div className="lp-wrap">
+        <div className="lp-footer-grid">
+          <section aria-labelledby="footer-about">
+            <Link to="/" className="th-logo lp-footer-logo" aria-label="EduNext SL home">
+              <img src="/edunextsl.jpg" alt="" width="40" height="40" />
+              <span id="footer-about">EduNext <b>SL</b></span>
+            </Link>
+            <p>An online learning platform helping students in Sierra Leone learn, prepare for exams and find opportunities.</p>
+            {social.length > 0 && (
+              <div className="lp-social">
+                {social.map(({ href, label, icon: Icon }) => (
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`EduNext SL on ${label}`}><Icon aria-hidden="true" /></a>
+                ))}
+              </div>
+            )}
           </section>
 
-          <section>
-            <h2 className="ep-site-footer-title">Explore</h2>
-            <ul className="ep-site-footer-links">
-              <li>
-                <Link to="/">Home</Link>
-              </li>
-              <li>
-                <a href="/#guidelines">Study resources</a>
-              </li>
-              <li>
-                <a href="/#contact">Contact us</a>
-              </li>
+          <section aria-labelledby="footer-quick">
+            <h2 id="footer-quick">Quick links</h2>
+            <ul>
+              <li><Link to="/">Home</Link></li>
+              <li><Link to="/#about">About Us</Link></li>
+              <li><Link to="/#services">Services</Link></li>
+              <li><a href={appLink.register}>Get Started</a></li>
+              <li><a href={appLink.login}>Log in</a></li>
             </ul>
           </section>
 
-          <section>
-            <h2 className="ep-site-footer-title">Legal</h2>
-            <ul className="ep-site-footer-links">
-              <li>
-                <Link to="/terms">Terms &amp; Conditions</Link>
-              </li>
-              <li>
-                <Link to="/privacy-policy">Privacy Policy</Link>
-              </li>
-              <li>
-                <a href="mailto:edunextsl.org.sl">Contact EduNext SL</a>
-              </li>
+          <section aria-labelledby="footer-learning">
+            <h2 id="footer-learning">Learning resources</h2>
+            <ul>
+              <li><Link to="/courses">Courses</Link></li>
+              <li><Link to="/past-papers">Past papers</Link></li>
+              <li><Link to="/tutors">Tutors</Link></li>
+              <li><Link to="/become-a-tutor">Become a tutor</Link></li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="footer-opportunities">
+            <h2 id="footer-opportunities">Opportunities</h2>
+            <ul>
+              <li><Link to="/opportunities?category=scholarships">Scholarships</Link></li>
+              <li><Link to="/opportunities?category=internships">Internships</Link></li>
+              <li><Link to="/opportunities">All opportunities</Link></li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="footer-contact">
+            <h2 id="footer-contact">Contact</h2>
+            <ul className="lp-footer-contact">
+              <li><MapPin size={17} aria-hidden="true" /><span>{CONTACT.location}</span></li>
+              <li><Phone size={17} aria-hidden="true" /><a href={CONTACT.phoneHref}>{CONTACT.phone}</a></li>
+              {CONTACT.email && <li><Mail size={17} aria-hidden="true" /><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>}
             </ul>
           </section>
         </div>
-        <div className="ep-site-footer-bottom">
+
+        <div className="lp-footer-bottom">
           <span>© {new Date().getFullYear()} EduNext SL. All rights reserved.</span>
-          <span>Made for learners in Sierra Leone.</span>
+          <nav aria-label="Legal">
+            <Link to="/privacy-policy">Privacy Policy</Link>
+            <Link to="/terms">Terms and Conditions</Link>
+            <Link to="/data-deletion">Data deletion</Link>
+          </nav>
         </div>
       </div>
     </footer>

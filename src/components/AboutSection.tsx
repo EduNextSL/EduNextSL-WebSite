@@ -2,12 +2,12 @@ import actualPortrait from "../assets/images/download.jpg";
 
 export default function AboutSection() {
   return (
-    <section className="ep-about-section reveal" aria-labelledby="about-title">
+    <section id="what-we-do" className="ep-about-section reveal" aria-labelledby="about-title">
       <style>{`
         .ep-about-section {
           background: #ffffff;
           padding: 46px 24px 62px;
-          font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+          font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         }
 
         .ep-about-shell {

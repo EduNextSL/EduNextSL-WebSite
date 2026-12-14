@@ -16,6 +16,7 @@ const expectations = [
 export default function WhatToExpect() {
   return (
     <section
+      id="guidelines"
       className="ep-what-to-expect reveal"
       aria-labelledby="expect-title"
     >

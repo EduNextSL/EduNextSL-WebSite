@@ -1,0 +1,139 @@
+import { API_URL } from "./config";
+
+/** Shapes returned by EduNext SL's public website API (`/api/v1/public/`). */
+export type TutorRef = { id: string; name: string; subject: string };
+
+export type CourseCard = {
+  id: string;
+  title: string;
+  subtitle: string;
+  summary: string;
+  category: string;
+  course_type: "standard" | "nano" | "masterclass" | "live_class";
+  course_type_label: string;
+  level: string;
+  language: string;
+  duration: string;
+  price: string;
+  currency: string;
+  is_free: boolean;
+  thumbnail_url: string | null;
+  /** Public introduction video (YouTube, Vimeo or an .mp4/.webm file), if the course has one. */
+  promo_video_url: string | null;
+  tutor: TutorRef | null;
+  provider: string | null;
+  rating: { average: number | null; count: number };
+  lesson_count: number;
+  /** Students with an active or completed enrolment (a count only). */
+  student_count: number;
+  /** Among the courses with the most students (the server decides; see catalogue/services.py). */
+  bestseller: boolean;
+  schedule: null | { date: string | null; format: string; host?: string; start_time?: string | null; end_time?: string | null };
+};
+
+export type CourseInstructor = TutorCard & {
+  rating: { average: number | null; count: number };
+  student_count: number;
+};
+
+export type CourseDetail = CourseCard & {
+  /** Date (YYYY-MM-DD) the course was last changed. */
+  updated_at: string;
+  /** The tutor's public profile; null when no tutor is attached. */
+  instructor: CourseInstructor | null;
+  description: string;
+  objectives: string[];
+  requirements: string[];
+  target_audience: string[];
+  outline: { title: string; lessons: { title: string; type: string; type_label: string }[] }[];
+};
+
+export type CourseFilters = {
+  categories: { name: string; count: number }[];
+  levels: string[];
+  course_types: { value: string; label: string; count: number }[];
+};
+
+export type TutorCard = {
+  id: string;
+  name: string;
+  subject: string;
+  qualification: string;
+  experience_years: number;
+  bio: string;
+  course_count: number;
+};
+export type TutorDetail = TutorCard & { courses: CourseCard[] };
+
+export type OpportunityCard = {
+  id: string;
+  title: string;
+  organisation: string;
+  category: string;
+  category_label: string;
+  location: string;
+  work_mode: string;
+  work_mode_label: string;
+  deadline: string;
+  opening_date: string | null;
+  featured: boolean;
+  summary: string;
+  /** Path of the public banner image on the API host (see `fileUrl`), or null. */
+  banner_url: string | null;
+  source: string;
+  source_label: string;
+  application_method: string;
+  application_method_label: string;
+};
+export type OpportunityDetail = OpportunityCard & { description: string; requirements: string; eligibility: string };
+
+export type PastPaperSummary = {
+  total: number;
+  first_year: number | null;
+  latest_year: number | null;
+  universities: { name: string; papers: number; courses: number; latest_year: number }[];
+};
+
+export type Figures = { courses: number; tutors: number; opportunities: number; past_papers: number };
+
+export type Page<T> = { count: number; page: number; page_size: number; total_pages: number; results: T[] };
+
+export class NotFoundError extends Error {}
+
+type Params = Record<string, string | number | undefined>;
+
+async function get<T>(path: string, params: Params = {}, signal?: AbortSignal): Promise<T> {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== undefined && value !== "") query.set(key, String(value));
+  }
+  const text = query.toString();
+  const response = await fetch(`${API_URL}${path}${text ? `?${text}` : ""}`, {
+    signal,
+    headers: { Accept: "application/json" },
+    credentials: "omit",
+  });
+  if (response.status === 404) throw new NotFoundError("Not found");
+  if (!response.ok) throw new Error(`EduNext SL is not answering right now (${response.status}).`);
+  const body = (await response.json()) as { success: boolean; data: T };
+  return body.data;
+}
+
+const id = (value: string) => encodeURIComponent(value);
+
+export const api = {
+  figures: (signal?: AbortSignal) => get<Figures>("/figures/", {}, signal),
+  courses: (params: Params, signal?: AbortSignal) => get<Page<CourseCard>>("/courses/", params, signal),
+  courseFilters: (signal?: AbortSignal) => get<CourseFilters>("/courses/filters/", {}, signal),
+  course: async (courseId: string, signal?: AbortSignal) =>
+    (await get<{ course: CourseDetail }>(`/courses/${id(courseId)}/`, {}, signal)).course,
+  tutors: (params: Params, signal?: AbortSignal) => get<Page<TutorCard>>("/tutors/", params, signal),
+  tutor: async (tutorId: string, signal?: AbortSignal) =>
+    (await get<{ tutor: TutorDetail }>(`/tutors/${id(tutorId)}/`, {}, signal)).tutor,
+  opportunities: (params: Params, signal?: AbortSignal) => get<Page<OpportunityCard>>("/opportunities/", params, signal),
+  opportunityCategories: async (signal?: AbortSignal) =>
+    (await get<{ categories: { value: string; label: string }[] }>("/opportunities/categories/", {}, signal)).categories,
+  opportunity: async (opportunityId: string, signal?: AbortSignal) =>
+    (await get<{ opportunity: OpportunityDetail }>(`/opportunities/${id(opportunityId)}/`, {}, signal)).opportunity,
+  pastPapers: (signal?: AbortSignal) => get<PastPaperSummary>("/past-papers/summary/", {}, signal),
+};
