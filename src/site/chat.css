@@ -107,6 +107,29 @@
 .ec-send { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--ec-blue); color: #fff; }
 .ec-send:disabled { background: #c9d6ea; cursor: default; }
 
+.ec-line-name { display: block; margin: 0 0 3px 4px; font-size: 11.5px; font-weight: 700; color: var(--muted, #64748b); }
+.ec-confirm { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; }
+.ec-confirm button:disabled { opacity: .6; cursor: default; }
+.ec-ended { flex: none; display: grid; justify-items: center; gap: 8px; padding: 12px; border-top: 1px solid var(--line, #e6eaf0); background: #fff; color: var(--muted, #64748b); font-size: 13px; }
+
+/* unread replies on the closed bubble */
+.ec-badge { position: absolute; top: -2px; right: -2px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; display: grid; place-items: center; border-radius: 999px; border: 2px solid #fff; background: #d92d20; color: #fff; font-size: 11.5px; font-weight: 800; line-height: 1; }
+
+/* "How did we do?" */
+.ec-feedback { flex: 1; min-width: 0; display: grid; justify-items: center; gap: 6px; padding: 14px; border-radius: 16px; border-bottom-left-radius: 4px; background: #fff; box-shadow: inset 0 0 0 1px var(--line, #e6eaf0); text-align: center; }
+.ec .ec-feedback p { margin: 0; padding: 0; background: none; font-size: 14px; }
+.ec-rate { display: flex; gap: 2px; }
+.ec-rate button { width: 38px; height: 38px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 10px; background: none; color: #c3cedd; transition: color .15s ease, transform .15s ease; }
+.ec-rate button:hover { transform: scale(1.1); }
+.ec-rate button.is-on, .ec-stars .is-on { color: #f5a524; }
+.ec-rate button.is-on svg, .ec-stars .is-on { fill: currentColor; }
+.ec-rate-label { min-height: 18px; font-size: 12.5px; font-weight: 700; color: var(--muted, #64748b); }
+.ec-feedback-comment { height: auto; min-height: 60px; margin-top: 0; padding: 10px 12px; resize: none; line-height: 1.4; }
+.ec-feedback .ec-error { margin: 0; text-align: center; }
+.ec-feedback .ec-pill { width: 100%; border-radius: 12px; }
+.ec-feedback .ec-pill:disabled { opacity: .7; cursor: default; }
+.ec-stars { display: inline-flex; gap: 2px; color: #c3cedd; }
+
 /* "What is your email address?" */
 .ec-card-wrap { position: absolute; inset: 0; z-index: 2; display: flex; align-items: flex-end; padding: 12px; background: rgba(15,27,51,.18); animation: ec-fade .2s ease; }
 .ec-card { position: relative; width: 100%; padding: 20px 18px 18px; border-radius: 18px; background: #fff; box-shadow: 0 12px 40px -10px rgba(15,27,51,.35); text-align: center; animation: ec-rise .25s ease; }
@@ -148,5 +171,5 @@
   .ec-panel { right: 8px; left: 8px; bottom: 82px; width: auto; height: calc(100dvh - 96px); border-radius: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ec-bubble, .ec-teaser, .ec-panel, .ec-card, .ec-card-wrap, .ec-bubble.is-open svg { animation: none; transition: none; }
+  .ec-bubble, .ec-teaser, .ec-panel, .ec-card, .ec-card-wrap, .ec-bubble.is-open svg, .ec-rate button { animation: none; transition: none; }
 }

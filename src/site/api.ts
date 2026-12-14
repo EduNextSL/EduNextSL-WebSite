@@ -125,7 +125,10 @@ export type WebsiteMessage = { name: string; email: string; phone: string; messa
 /** Why a message was not sent, in words for the visitor. */
 export class SendError extends Error {}
 
-async function sendMessage(body: WebsiteMessage): Promise<{ reference: string | null }> {
+/** What lets this browser read its chat afterwards: kept on the visitor's device only. */
+export type ChatKey = { id: string; key: string };
+
+async function sendMessage(body: WebsiteMessage): Promise<{ reference: string | null; chat?: ChatKey | null }> {
   let response: Response;
   try {
     response = await fetch(`${API_URL}/messages/`, {
@@ -138,7 +141,7 @@ async function sendMessage(body: WebsiteMessage): Promise<{ reference: string | 
     throw new SendError("We could not reach EduNext SL. Check your connection and try again.");
   }
   const data = (await response.json().catch(() => null)) as
-    | { data?: { reference: string | null }; message?: string; errors?: Record<string, string[]> }
+    | { data?: { reference: string | null; chat?: ChatKey | null }; message?: string; errors?: Record<string, string[]> }
     | null;
   if (response.ok && data?.data) return data.data;
   if (response.status === 503 && data?.message) throw new SendError(data.message);
@@ -150,7 +153,63 @@ async function sendMessage(body: WebsiteMessage): Promise<{ reference: string | 
   throw new SendError("Your message was not sent. Please try again in a moment.");
 }
 
+/** One line of a website chat, as the server keeps it: the visitor's or the team's (with a first name). */
+export type ChatLine = { id: string; from: "me" | "us"; text: string; name: string; at: string };
+
+export type ChatThread = {
+  reference: string;
+  status: "pending" | "review" | "resolved" | "dismissed";
+  status_label: string;
+  /** The visitor ended it: nothing more can be written. */
+  ended: boolean;
+  can_write: boolean;
+  /** After the chat ended, or once the team marked it resolved; once only. */
+  can_give_feedback: boolean;
+  feedback: { rating: number; comment: string; at: string } | null;
+  /** Oldest first. */
+  lines: ChatLine[];
+};
+
+/** The chat is gone (or its key no longer works): this browser should start a new one. */
+export class ChatGone extends Error {}
+
+async function chatCall(chat: ChatKey, path: string, body?: unknown, signal?: AbortSignal): Promise<ChatThread> {
+  let response: Response;
+  try {
+    response = await fetch(`${API_URL}/messages/${id(chat.id)}/${path}`, {
+      method: body === undefined ? "GET" : "POST",
+      signal,
+      headers: { Accept: "application/json", "Content-Type": "application/json", "X-Chat-Key": chat.key },
+      credentials: "omit",
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+  } catch (error) {
+    if (signal?.aborted) throw error;
+    throw new SendError("We could not reach EduNext SL. Check your connection and try again.");
+  }
+  if (response.status === 404) throw new ChatGone("This chat is no longer available.");
+  const data = (await response.json().catch(() => null)) as
+    | { data?: { chat: ChatThread }; message?: string; errors?: Record<string, string[]> }
+    | null;
+  if (response.ok && data?.data) return data.data.chat;
+  if (response.status === 429) throw new SendError("You have sent a lot of messages. Please try again in an hour.");
+  if (response.status === 400 && data?.errors) {
+    const first = Object.values(data.errors).flat()[0];
+    if (first) throw new SendError(first);
+  }
+  if (response.status === 409 && data?.message) throw new SendError(data.message);
+  throw new SendError("That did not work. Please try again in a moment.");
+}
+
 const id = (value: string) => encodeURIComponent(value);
+
+/** The visitor's side of a website chat, proved by its key. */
+export const chatApi = {
+  read: (chat: ChatKey, signal?: AbortSignal) => chatCall(chat, "", undefined, signal),
+  write: (chat: ChatKey, message: string) => chatCall(chat, "", { message }),
+  end: (chat: ChatKey) => chatCall(chat, "end/", {}),
+  feedback: (chat: ChatKey, rating: number, comment: string) => chatCall(chat, "feedback/", { rating, comment }),
+};
 
 export const api = {
   figures: (signal?: AbortSignal) => get<Figures>("/figures/", {}, signal),
