@@ -304,3 +304,37 @@
 @media (prefers-reduced-motion: reduce) {
   .tc-card, .tc-photo::after, .tc-photo img, .tc-placeholder, .tc-progress span, .tc-name, .tc-role { transition: none; }
 }
+
+/* ---------- Phones: shorter, swipeable home page ---------- */
+@media (max-width: 640px) {
+  /* the hero cards stay inside the photo */
+  .lp-float-course { left: 8px; bottom: 12px; }
+  .lp-float-opps { right: 8px; top: 12px; }
+  .lp-float { max-width: calc(100% - 64px); }
+
+  /* figures: three in a row, or two by two */
+  .lp-highlights--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lp-highlights--2, .lp-highlights--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lp-highlight { padding: 14px 12px; gap: 8px; font-size: 12.5px; line-height: 1.35; }
+  .lp-highlight .lp-icon { width: 36px; height: 36px; border-radius: 10px; }
+  .lp-highlight .lp-icon svg { width: 18px; height: 18px; }
+  .lp-highlight strong { font-size: 17px; }
+
+  /* services and steps: icon beside the title, less padding */
+  .lp-service, .lp-step { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 14px; padding: 18px; }
+  .lp-service .lp-icon-lg, .lp-step .lp-icon-lg { width: 46px; height: 46px; }
+  .lp-service h3, .lp-step h3 { margin: 0; font-size: 17px; line-height: 1.3; padding-right: 36px; }
+  .lp-service p, .lp-step p { grid-column: 1 / -1; margin: 12px 0 0; font-size: 14.5px; line-height: 1.6; }
+  .lp-service .lp-more { grid-column: 1 / -1; margin-top: 12px; }
+  .lp-services, .lp-steps { gap: 12px; }
+  .lp-step-num { top: 22px; right: 18px; font-size: 30px; }
+
+  /* courses and opportunities: one row to swipe through, the next card peeking in */
+  .ws-grid.lp-swipe {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin: 0 -16px; padding: 4px 16px 20px; scroll-padding: 0 16px; scrollbar-width: none;
+  }
+  .ws-grid.lp-swipe::-webkit-scrollbar { display: none; }
+  .ws-grid.lp-swipe > * { flex: 0 0 84%; min-width: 0; scroll-snap-align: start; }
+  .ws-grid.lp-swipe > * > * { height: 100%; }
+}

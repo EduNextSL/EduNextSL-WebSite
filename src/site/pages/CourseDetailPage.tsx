@@ -26,9 +26,9 @@ import {
 import { api, type CourseCard, type CourseDetail, type CourseInstructor } from "../api";
 import { appLink } from "../config";
 import { CourseMedia, CourseThumb, Stars, VideoDialog } from "../courseVisuals";
-import { dateLabel, initials, priceLabel } from "../format";
+import { dateLabel, priceLabel } from "../format";
 import { useData, useTitle } from "../hooks";
-import { CourseTile, ErrorState, NotFound } from "../ui";
+import { CourseTile, ErrorState, NotFound, TutorAvatar } from "../ui";
 
 const LESSON: Record<string, LucideIcon> = {
   video: PlayCircle,
@@ -237,7 +237,7 @@ function Course({ course: c }: { course: CourseDetail }) {
   );
 }
 
-/** "Instructor": the tutor's public profile. Initials, as tutors have not published photos. */
+/** "Instructor": the tutor's public profile, with their photo (or initials when they have none). */
 function Instructor({ course: c }: { course: CourseDetail }) {
   const [more, setMore] = useState(false);
   const t = c.instructor;
@@ -263,7 +263,7 @@ function Instructor({ course: c }: { course: CourseDetail }) {
       <h3 className="ud-tutor-name"><Link to={`/tutors/${t.id}`}>{t.name}</Link></h3>
       {headline && <p className="ud-tutor-headline">{headline}</p>}
       <div className="ud-tutor">
-        <span className="ud-tutor-avatar" aria-hidden="true">{initials(t.name)}</span>
+        <TutorAvatar tutor={t} className="ud-tutor-avatar" />
         <ul className="ud-tutor-stats">
           {stats.map(({ icon: Icon, text }) => <li key={text}><Icon size={15} aria-hidden="true" /> {text}</li>)}
         </ul>

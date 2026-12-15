@@ -94,7 +94,7 @@ function Highlights({ figures }: { figures: Figures | null }) {
     : promises;
 
   return (
-    <section className="lp-wrap lp-highlights" aria-label="EduNext SL at a glance">
+    <section className={`lp-wrap lp-highlights lp-highlights--${items.length}`} aria-label="EduNext SL at a glance">
       {items.map(({ icon: Icon, title, text }, i) => (
         <Reveal key={text} delay={i * 70} className="lp-highlight">
           <span className="lp-icon"><Icon size={22} aria-hidden="true" /></span>
@@ -166,7 +166,7 @@ function Courses() {
         ) : courses.data.results.length === 0 ? (
           <Empty title="New courses are on their way"><p className="ws-muted">Create your free account and we will let you know when courses are published.</p></Empty>
         ) : (
-          <div className="ws-grid lp-grid-3">
+          <div className="ws-grid lp-grid-3 lp-swipe">
             {courses.data.results.map((course, i) => <Reveal key={course.id} delay={(i % 3) * 80}><CourseTile course={course} /></Reveal>)}
           </div>
         )}
@@ -188,7 +188,7 @@ function Opportunities() {
         ) : items.data.results.length === 0 ? (
           <Empty title="No open opportunities right now"><p className="ws-muted">New opportunities are added regularly. Check back soon.</p></Empty>
         ) : (
-          <div className="ws-grid lp-grid-3">
+          <div className="ws-grid lp-grid-3 lp-swipe">
             {items.data.results.map((item, i) => <Reveal key={item.id} delay={(i % 3) * 80}><OpportunityTile item={item} /></Reveal>)}
           </div>
         )}

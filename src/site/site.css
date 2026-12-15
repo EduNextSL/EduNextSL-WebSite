@@ -81,6 +81,9 @@
 
 .ws-tutor { padding: 24px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; transition: border-color .15s, box-shadow .15s; }
 .ws-tutor p { margin: 0 0 4px; }
+/* a tutor's photo in place of their initials */
+.ws-avatar-photo { overflow: hidden; background: #eaf0fa; }
+.ws-avatar-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ws-avatar { display: inline-grid; place-items: center; width: 76px; height: 76px; margin-bottom: 12px; border-radius: 50%; background: #173e80; color: #fff; box-shadow: 0 0 0 5px #eaf0fa; font-size: 24px; font-weight: 700; }
 .ws-tutor-stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 12px; margin: 8px 0 14px !important; color: var(--ws-muted); }
 .ws-tutor-link { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; font-size: 14px; font-weight: 600; color: var(--ws-blue); text-decoration: none; }
@@ -131,6 +134,11 @@
 .ws-step { padding: 24px; }
 .ws-step::before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ws-tint); color: var(--ws-blue); font-weight: 700; margin-bottom: 12px; }
 .ws-step h3 { margin-bottom: 8px; }
+/* Become a tutor: what tutors get (not steps, so no numbers) */
+.ws-benefit { padding: 24px; }
+.ws-benefit-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 14px; border-radius: 14px; background: var(--ws-tint); color: var(--ws-blue); }
+.ws-benefit h3 { margin: 0 0 8px; }
+.ws-benefit p { margin: 0; line-height: 1.6; }
 .ws-step p { margin: 0; line-height: 1.6; }
 .ws-cta { background: var(--ws-blue); color: #e6f1fb; border-radius: 14px; padding: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
 .ws-cta h2 { color: #fff; margin: 0 0 6px; font-size: 26px; }
@@ -150,7 +158,15 @@
   .ws-steps { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
-  .ws-filters, .ws-filters-2 { grid-template-columns: 1fr; }
+  /* search on its own line, the choices two by two (the last one full width when it is alone) */
+  .ws-filters { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ws-filters-2 { grid-template-columns: 1fr; }
+  .ws-filters > :last-child:nth-child(even) { grid-column: 1 / -1; }
+  /* 16px stops phones zooming in when a box is tapped */
+  .ws-field input, .ws-field select { font-size: 16px; min-width: 0; }
+  /* a course title may take two lines rather than being cut off */
+  .ws-course-body h3 { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
   .ws-section { padding: 40px 0 56px; }
   .ws-hero { padding: 40px 0 36px; }
   .ws-cta { padding: 28px 22px; }
@@ -560,7 +576,10 @@
 }
 @media (max-width: 640px) {
   .op-header-body, .op-main .op-box, .op-apply { padding: 20px; }
-  .op-fact-grid { grid-template-columns: 1fr; }
+  /* facts two by two, icon above the label; an odd last one takes the full width */
+  .op-fact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .op-fact { flex-direction: column; gap: 6px; }
+  .op-fact-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   .op-detail-banner { height: 176px; }
 }
 @media (prefers-reduced-motion: reduce) {

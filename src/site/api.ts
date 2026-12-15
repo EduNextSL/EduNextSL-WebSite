@@ -57,6 +57,8 @@ export type CourseFilters = {
 export type TutorCard = {
   id: string;
   name: string;
+  /** The tutor's profile photo (a path on the API host), or null: initials are shown instead. */
+  photo: string | null;
   subject: string;
   qualification: string;
   experience_years: number;

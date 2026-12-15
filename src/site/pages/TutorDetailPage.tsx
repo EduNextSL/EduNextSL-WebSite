@@ -1,8 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 
 import { api, type TutorDetail } from "../api";
-import { CourseTile, ErrorState, Loading, NotFound } from "../ui";
-import { initials } from "../format";
+import { CourseTile, ErrorState, Loading, NotFound, TutorAvatar } from "../ui";
 import { useData, useTitle } from "../hooks";
 
 function Tutor({ tutor }: { tutor: TutorDetail }) {
@@ -11,7 +10,7 @@ function Tutor({ tutor }: { tutor: TutorDetail }) {
     <>
       <section className="ws-hero">
         <div className="ws-wrap" style={{ display: "flex", gap: 24, alignItems: "center", flexWrap: "wrap" }}>
-          <span className="ws-avatar" aria-hidden="true" style={{ width: 104, height: 104, fontSize: 36, marginBottom: 0 }}>{initials(tutor.name)}</span>
+          <TutorAvatar tutor={tutor} className="ws-avatar" style={{ width: 104, height: 104, fontSize: 36, marginBottom: 0 }} />
           <div>
             <nav className="ws-crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link> <span aria-hidden="true">›</span> <Link to="/tutors">Tutors</Link> <span aria-hidden="true">›</span> <span aria-current="page">{tutor.name}</span></nav>
             <h1 style={{ margin: "0 0 6px" }}>{tutor.name}</h1>

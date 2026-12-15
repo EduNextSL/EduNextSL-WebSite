@@ -1,10 +1,11 @@
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, BarChart3, Briefcase, CalendarDays, Clock, MapPin, Monitor, Star, UserRound, Users } from "lucide-react";
 
 import type { CourseCard, OpportunityCard, TutorCard } from "./api";
 import { CourseMedia, Stars, VideoDialog } from "./courseVisuals";
 import { OpportunityBanner } from "./opportunityVisuals";
+import { fileUrl } from "./config";
 import { deadlineInfo, initials, priceLabel } from "./format";
 import { useTitle } from "./hooks";
 
@@ -126,10 +127,24 @@ export function CourseTile({ course }: { course: CourseCard }) {
   );
 }
 
+/** The tutor's photo, or their initials when they have none or it cannot load. */
+export function TutorAvatar({ tutor, className, style }: { tutor: Pick<TutorCard, "name" | "photo">; className: string; style?: CSSProperties }) {
+  const src = fileUrl(tutor.photo);
+  const [failed, setFailed] = useState<string | null>(null);
+  if (src && failed !== src) {
+    return (
+      <span className={`${className} ws-avatar-photo`} style={style}>
+        <img src={src} alt={`${tutor.name}`} loading="lazy" onError={() => setFailed(src)} />
+      </span>
+    );
+  }
+  return <span className={className} style={style} aria-hidden="true">{initials(tutor.name)}</span>;
+}
+
 export function TutorTile({ tutor }: { tutor: TutorCard }) {
   return (
     <article className="ws-card ws-tutor">
-      <span className="ws-avatar" aria-hidden="true">{initials(tutor.name)}</span>
+      <TutorAvatar tutor={tutor} className="ws-avatar" />
       <h3><Link to={`/tutors/${tutor.id}`}>{tutor.name}</Link></h3>
       {tutor.subject && <p className="ws-eyebrow-dark">{tutor.subject}</p>}
       {tutor.qualification && <p className="ws-small ws-muted">{tutor.qualification}</p>}

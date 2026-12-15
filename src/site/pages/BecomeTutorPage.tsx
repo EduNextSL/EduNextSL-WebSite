@@ -27,9 +27,9 @@ export default function BecomeTutorPage() {
         <div className="ws-wrap">
           <div className="ws-grid">
             {BENEFITS.map(({ icon: Icon, title, text }) => (
-              <article key={title} className="ws-card ws-step" style={{ counterIncrement: "none" }}>
-                <Icon size={30} aria-hidden="true" color="#30305f" />
-                <h3 style={{ marginTop: 12 }}>{title}</h3>
+              <article key={title} className="ws-card ws-benefit">
+                <span className="ws-benefit-icon"><Icon size={24} aria-hidden="true" /></span>
+                <h3>{title}</h3>
                 <p className="ws-muted">{text}</p>
               </article>
             ))}
