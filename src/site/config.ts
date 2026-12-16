@@ -22,6 +22,8 @@ export const appLink = {
   register: `${APP_URL}/register`,
   /** The sign-up page with the tutor application open. */
   tutorSignup: `${APP_URL}/register?type=tutor`,
+  /** A course in the app, where students enrol. Visitors sign in first and are then brought to it. */
+  course: (id: string) => `${APP_URL}/student/programs/${encodeURIComponent(id)}`,
   /** After signing in, students find courses under My Learning. */
   learning: `${APP_URL}/student/learning`,
   opportunity: (id: string) => `${APP_URL}/student/opportunities/${encodeURIComponent(id)}`,
