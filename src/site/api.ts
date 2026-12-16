@@ -47,6 +47,8 @@ export type CourseDetail = CourseCard & {
   objectives: string[];
   requirements: string[];
   target_audience: string[];
+  /** False when students who complete the course get no certificate. */
+  has_certificate?: boolean;
   outline: { title: string; lessons: { title: string; type: string; type_label: string }[] }[];
 };
 

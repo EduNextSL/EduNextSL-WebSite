@@ -96,7 +96,7 @@ function Course({ course: c }: { course: CourseDetail }) {
     ...(when ? [{ icon: CalendarDays, text: [when, time].filter(Boolean).join(", ") }] : []),
     ...(lessons ? [{ icon: List, text: `${plural(c.outline.length, "module")}, ${plural(lessons, "lesson")}` }] : []),
     ...(quizzes ? [{ icon: CircleHelp, text: plural(quizzes, "quiz", "quizzes") }] : []),
-    { icon: Award, text: "Certificate of completion" },
+    ...(c.has_certificate === false ? [] : [{ icon: Award, text: "Certificate of completion" }]),
   ];
 
   const tutorLink = c.tutor ? <Link to={`/tutors/${c.tutor.id}`}>{c.tutor.name}</Link> : c.tutor_name || null;
