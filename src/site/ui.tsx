@@ -88,19 +88,12 @@ export function Rating({ average, count }: { average: number | null; count: numb
   );
 }
 
-/** Who made the course. EduNext SL's own courses credit the EduNext tutor when one is named. */
-function createdBy({ tutor, tutor_name, provider }: CourseCard) {
-  const name = tutor?.name || tutor_name;
-  if (name && provider) return `Created by EduNext Tutor ${name}`;
-  return `Created by ${tutor?.name ?? provider ?? "EduNext SL"}`;
-}
-
 export function CourseTile({ course }: { course: CourseCard }) {
   const [playing, setPlaying] = useState(false);
   const href = `/courses/${course.id}`;
   const { average, count } = course.rating;
   const rated = average !== null && count > 0;
-  const by = createdBy(course);
+  const by = course.tutor?.name || course.tutor_name || course.provider || "EduNext SL";
   return (
     <article className="ws-card ws-course">
       <div className="ws-course-media"><CourseMedia course={course} onPlay={() => setPlaying(true)} /></div>
