@@ -51,7 +51,7 @@ function Hero({ figures }: { figures: Figures | null }) {
               <span>
                 <small>Latest course</small>
                 <strong>{first.title}</strong>
-                <em>{first.tutor?.name ?? first.provider ?? "EduNext SL"}</em>
+                <em>{first.tutor?.name || first.tutor_name || first.provider || "EduNext SL"}</em>
               </span>
             </Link>
           )}

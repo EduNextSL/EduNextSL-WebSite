@@ -26,7 +26,7 @@ import {
 import { api, type CourseCard, type CourseDetail, type CourseInstructor } from "../api";
 import { appLink } from "../config";
 import { CourseMedia, CourseThumb, Stars, VideoDialog } from "../courseVisuals";
-import { dateLabel, priceLabel } from "../format";
+import { dateLabel, enrolledLabel, priceLabel } from "../format";
 import { useData, useTitle } from "../hooks";
 import { CourseTile, ErrorState, NotFound, TutorAvatar } from "../ui";
 
@@ -54,7 +54,7 @@ function RatingLine({ course: c }: { course: CourseDetail }) {
       ) : (
         <span className="ud-new">New course</span>
       )}
-      {c.student_count > 0 && <span>{plural(c.student_count, "student")}</span>}
+      <span>{enrolledLabel(c.student_count)}</span>
     </p>
   );
 }
@@ -99,7 +99,7 @@ function Course({ course: c }: { course: CourseDetail }) {
     { icon: Award, text: "Certificate of completion" },
   ];
 
-  const tutorLink = c.tutor ? <Link to={`/tutors/${c.tutor.id}`}>{c.tutor.name}</Link> : null;
+  const tutorLink = c.tutor ? <Link to={`/tutors/${c.tutor.id}`}>{c.tutor.name}</Link> : c.tutor_name || null;
 
   return (
     <div className="ud">
@@ -130,7 +130,7 @@ function Course({ course: c }: { course: CourseDetail }) {
             <RatingLine course={c} />
             <p className="ud-by">
               {madeByEduNext ? (
-                <>Created by <strong>EduNext SL</strong>{tutorLink ? <> · Taught by {tutorLink}</> : <> · Tutor to be announced</>}</>
+                tutorLink ? <>Created by <strong>EduNext Tutor</strong> {tutorLink}</> : <>Created by <strong>EduNext SL</strong></>
               ) : (
                 <>Created by {tutorLink}</>
               )}
@@ -245,7 +245,7 @@ function Instructor({ course: c }: { course: CourseDetail }) {
     return (
       <section aria-labelledby="instructor-title" className="ud-section">
         <h2 id="instructor-title">Instructor</h2>
-        <p className="ud-muted">{c.tutor ? c.tutor.name : "The tutor for this course will be announced soon."}</p>
+        <p className="ud-muted">{c.tutor?.name || c.tutor_name || "The tutor for this course will be announced soon."}</p>
       </section>
     );
   }

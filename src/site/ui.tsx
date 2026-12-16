@@ -6,7 +6,7 @@ import type { CourseCard, OpportunityCard, TutorCard } from "./api";
 import { CourseMedia, Stars, VideoDialog } from "./courseVisuals";
 import { OpportunityBanner } from "./opportunityVisuals";
 import { fileUrl } from "./config";
-import { deadlineInfo, initials, priceLabel } from "./format";
+import { deadlineInfo, enrolledLabel, initials, priceLabel } from "./format";
 import { useTitle } from "./hooks";
 
 const crumbNames: Record<string, string> = {
@@ -88,12 +88,19 @@ export function Rating({ average, count }: { average: number | null; count: numb
   );
 }
 
+/** Who made the course. EduNext SL's own courses credit the EduNext tutor when one is named. */
+function createdBy({ tutor, tutor_name, provider }: CourseCard) {
+  const name = tutor?.name || tutor_name;
+  if (name && provider) return `Created by EduNext Tutor ${name}`;
+  return `Created by ${tutor?.name ?? provider ?? "EduNext SL"}`;
+}
+
 export function CourseTile({ course }: { course: CourseCard }) {
   const [playing, setPlaying] = useState(false);
   const href = `/courses/${course.id}`;
   const { average, count } = course.rating;
   const rated = average !== null && count > 0;
-  const by = course.tutor?.name ?? course.provider ?? "EduNext SL";
+  const by = createdBy(course);
   return (
     <article className="ws-card ws-course">
       <div className="ws-course-media"><CourseMedia course={course} onPlay={() => setPlaying(true)} /></div>
@@ -114,7 +121,7 @@ export function CourseTile({ course }: { course: CourseCard }) {
         </p>
         <p className="ws-course-facts">
           {course.duration && <span><Clock size={15} aria-hidden="true" /> {course.duration}</span>}
-          {course.student_count > 0 && <span><Users size={15} aria-hidden="true" /> {course.student_count.toLocaleString("en-GB")} {course.student_count === 1 ? "student" : "students"}</span>}
+          <span><Users size={15} aria-hidden="true" /> {enrolledLabel(course.student_count)}</span>
           {course.level && <span><BarChart3 size={15} aria-hidden="true" /> {course.level}</span>}
         </p>
       </div>

@@ -44,3 +44,7 @@ export function deadlineInfo(deadline: string) {
   if (days <= 7) return { date, text: `Closes in ${days} days`, soon: true };
   return { date, text: `Closes on ${date}`, soon: false };
 }
+
+/** "12 students enrolled" */
+export const enrolledLabel = (count: number) =>
+  `${count.toLocaleString("en-GB")} ${count === 1 ? "student" : "students"} enrolled`;

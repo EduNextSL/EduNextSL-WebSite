@@ -21,6 +21,8 @@ export type CourseCard = {
   /** Public introduction video (YouTube, Vimeo or an .mp4/.webm file), if the course has one. */
   promo_video_url: string | null;
   tutor: TutorRef | null;
+  /** The tutor credited by name only, when they have no public profile to link to. */
+  tutor_name?: string;
   provider: string | null;
   rating: { average: number | null; count: number };
   lesson_count: number;
