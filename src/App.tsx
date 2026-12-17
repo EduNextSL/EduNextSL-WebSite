@@ -2,6 +2,7 @@ import "./App.css";
 import { Routes, Route } from "react-router-dom";
 
 import Layout from "./site/Layout";
+import { ContactProvider } from "./site/contact";
 import HomePage from "./site/pages/HomePage";
 import CoursesPage from "./site/pages/CoursesPage";
 import CourseDetailPage from "./site/pages/CourseDetailPage";
@@ -18,6 +19,7 @@ import DataDeletionPage from "./site/pages/legal/DataDeletionPage";
 
 function App() {
   return (
+    <ContactProvider>
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
@@ -35,6 +37,7 @@ function App() {
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
+    </ContactProvider>
   );
 }
 

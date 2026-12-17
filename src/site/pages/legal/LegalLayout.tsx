@@ -2,7 +2,8 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { CalendarDays, ChevronRight, LifeBuoy, Mail, Phone, type LucideIcon } from "lucide-react";
 
-import { appLink, CONTACT } from "../../config";
+import { appLink } from "../../config";
+import { useContact } from "../../contact";
 import { useTitle } from "../../hooks";
 
 export type LegalSection = { id: string; title: string; body: ReactNode };
@@ -57,6 +58,7 @@ export default function LegalLayout({
   numbered?: boolean;
   children?: ReactNode;
 }) {
+  const contact = useContact();
   useTitle(title);
   const ids = sections.map((section) => section.id);
   const [idsKey] = useState(() => ids);
@@ -130,8 +132,8 @@ export default function LegalLayout({
               <h2 id="legal-help">Questions about this page?</h2>
               <p>Contact the EduNext SL team. We are happy to explain anything here.</p>
               <ul className="lg-help-links">
-                {CONTACT.email && <li><Mail size={16} aria-hidden="true" /> <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>}
-                <li><Phone size={16} aria-hidden="true" /> <a href={CONTACT.phoneHref}>{CONTACT.phone}</a></li>
+                {contact.email && <li><Mail size={16} aria-hidden="true" /> <a href={`mailto:${contact.email}`}>{contact.email}</a></li>}
+                <li><Phone size={16} aria-hidden="true" /> <a href={contact.phoneHref}>{contact.phone}</a></li>
                 <li><LifeBuoy size={16} aria-hidden="true" /> <a href={appLink.support}>Help Centre</a> (after logging in)</li>
               </ul>
             </div>
@@ -144,5 +146,6 @@ export default function LegalLayout({
 
 /** The support email as a link (or "our support team" if none is configured). */
 export function SupportEmail() {
-  return CONTACT.email ? <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> : <>our support team</>;
+  const contact = useContact();
+  return contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : <>our support team</>;
 }

@@ -2,17 +2,18 @@ import { Link } from "react-router-dom";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 
-import { appLink, CONTACT, SOCIAL } from "../site/config";
+import { appLink } from "../site/config";
+import { useContact } from "../site/contact";
 import "../site/theme.css";
 
-const social = [
-  { href: SOCIAL.facebook, label: "Facebook", icon: FaFacebookF },
-  { href: SOCIAL.linkedin, label: "LinkedIn", icon: FaLinkedinIn },
-  { href: SOCIAL.instagram, label: "Instagram", icon: FaInstagram },
-  { href: SOCIAL.x, label: "X", icon: FaXTwitter },
-].filter((item) => item.href);
-
 export default function Footer() {
+  const contact = useContact();
+  const social = [
+    { href: contact.facebook, label: "Facebook", icon: FaFacebookF },
+    { href: contact.linkedin, label: "LinkedIn", icon: FaLinkedinIn },
+    { href: contact.instagram, label: "Instagram", icon: FaInstagram },
+    { href: contact.x, label: "X", icon: FaXTwitter },
+  ].filter((item) => item.href);
   return (
     <footer className="lp-footer" id="contact">
       <div className="lp-wrap">
@@ -65,9 +66,9 @@ export default function Footer() {
           <section aria-labelledby="footer-contact">
             <h2 id="footer-contact">Contact</h2>
             <ul className="lp-footer-contact">
-              <li><MapPin size={17} aria-hidden="true" /><span>{CONTACT.location}</span></li>
-              <li><Phone size={17} aria-hidden="true" /><a href={CONTACT.phoneHref}>{CONTACT.phone}</a></li>
-              {CONTACT.email && <li><Mail size={17} aria-hidden="true" /><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>}
+              <li><MapPin size={17} aria-hidden="true" /><span>{contact.location}</span></li>
+              <li><Phone size={17} aria-hidden="true" /><a href={contact.phoneHref}>{contact.phone}</a></li>
+              {contact.email && <li><Mail size={17} aria-hidden="true" /><a href={`mailto:${contact.email}`}>{contact.email}</a></li>}
             </ul>
           </section>
         </div>

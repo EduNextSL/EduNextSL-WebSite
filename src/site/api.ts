@@ -107,6 +107,9 @@ export type PastPaperSummary = {
   universities: { name: string; papers: number; courses: number; latest_year: number }[];
 };
 
+/** Blank when the administrator has not set it. */
+export type ContactDetails = Record<"email" | "phone" | "location" | "facebook" | "linkedin" | "instagram" | "x", string>;
+
 export type Figures = { courses: number; tutors: number; opportunities: number; past_papers: number };
 
 export type Page<T> = { count: number; page: number; page_size: number; total_pages: number; results: T[] };
@@ -226,6 +229,7 @@ export const chatApi = {
 
 export const api = {
   figures: (signal?: AbortSignal) => get<Figures>("/figures/", {}, signal),
+  contact: (signal?: AbortSignal) => get<ContactDetails>("/contact/", {}, signal),
   courses: (params: Params, signal?: AbortSignal) => get<Page<CourseCard>>("/courses/", params, signal),
   reviews: (courseId: string, page = 1, signal?: AbortSignal) => get<CourseReviewPage>(`/courses/${id(courseId)}/reviews/`, { page, page_size: 5 }, signal),
   courseFilters: (signal?: AbortSignal) => get<CourseFilters>("/courses/filters/", {}, signal),

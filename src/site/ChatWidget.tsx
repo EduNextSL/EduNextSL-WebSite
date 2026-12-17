@@ -2,8 +2,9 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { BookOpen, ChevronLeft, ChevronRight, Mail, MessageSquare, Phone, Search, Send, Star, X } from "lucide-react";
 
 import { api, ChatGone, chatApi, SendError, type ChatKey, type ChatThread } from "./api";
-import { appLink, CONTACT } from "./config";
-import { helpArticles } from "./faq";
+import { appLink } from "./config";
+import { useContact } from "./contact";
+import { helpArticles as articlesFor } from "./faq";
 import { team } from "./team";
 import "./chat.css";
 
@@ -100,6 +101,8 @@ function Avatars() {
 }
 
 export default function ChatWidget() {
+  const { phone, phoneHref } = useContact();
+  const helpArticles = useMemo(() => articlesFor(phone), [phone]);
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<"messages" | "articles">("messages");
   const [teaser, setTeaser] = useState(false);
@@ -289,7 +292,7 @@ export default function ChatWidget() {
       .filter(({ item }) => words.every((word) => `${item.q} ${item.a}`.toLowerCase().includes(word)))
       // Articles whose question has the words come before those that only mention them.
       .sort((x, y) => Number(words.every((w) => y.item.q.toLowerCase().includes(w))) - Number(words.every((w) => x.item.q.toLowerCase().includes(w))));
-  }, [query]);
+  }, [query, helpArticles]);
 
   const canWrite = !thread || thread.can_write;
   return (
@@ -489,7 +492,7 @@ export default function ChatWidget() {
                 <button type="button" className="ec-pill ec-pill--primary" onClick={() => show("messages")}>
                   <MessageSquare size={16} aria-hidden="true" /> Message our team
                 </button>
-                <a href={CONTACT.phoneHref}>or call {CONTACT.phone}</a>
+                <a href={phoneHref}>or call {phone}</a>
               </div>
             </div>
           )}

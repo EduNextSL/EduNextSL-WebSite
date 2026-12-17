@@ -7,11 +7,12 @@ import {
 import studentsLaptop from "../../assets/images/download.jpg";
 import studentCampus from "../../assets/images/Zainab Central University.jpg";
 import { api, type Figures } from "../api";
-import { appLink, CONTACT } from "../config";
+import { appLink } from "../config";
+import { useContact } from "../contact";
 import { useData, useTitle } from "../hooks";
 import { Reveal } from "../motion";
 import TeamCarousel from "../TeamCarousel";
-import { faq as questions } from "../faq";
+import { faq } from "../faq";
 import { team } from "../team";
 import { testimonials } from "../testimonials";
 import { CourseTile, Empty, ErrorState, Loading, OpportunityTile } from "../ui";
@@ -314,6 +315,7 @@ function Testimonials() {
 
 
 function Faq() {
+  const { phone, phoneHref } = useContact();
   return (
     <section className="lp-section lp-soft" aria-labelledby="faq-title">
       <div className="lp-wrap lp-faq-grid">
@@ -325,12 +327,12 @@ function Faq() {
             <LifeBuoy size={22} aria-hidden="true" />
             <span>
               <strong>Need help?</strong>
-              Call <a href={CONTACT.phoneHref}>{CONTACT.phone}</a> or <a href={appLink.support}>visit the Help Centre</a>.
+              Call <a href={phoneHref}>{phone}</a> or <a href={appLink.support}>visit the Help Centre</a>.
             </span>
           </div>
         </div>
         <div className="lp-faq">
-          {questions.map(({ q, a }) => (
+          {faq(phone).map(({ q, a }) => (
             <details key={q}>
               <summary>{q}</summary>
               <p>{a}</p>

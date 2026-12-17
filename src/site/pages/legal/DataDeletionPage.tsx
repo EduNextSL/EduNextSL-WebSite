@@ -1,10 +1,19 @@
 import { Database, Mail, Trash2, UserX } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import { CONTACT } from "../../config";
+import { useContact } from "../../contact";
 import LegalLayout, { SupportEmail, type LegalSection } from "./LegalLayout";
 
 const subject = encodeURIComponent("EduNext SL Account Deletion Request");
+
+function RequestButton() {
+  const { email } = useContact();
+  return (
+    <a className="lp-btn lg-request" href={`mailto:${email}?subject=${subject}`}>
+      <Mail size={18} aria-hidden="true" /> Request account deletion
+    </a>
+  );
+}
 
 const steps = [
   { title: "Send a request", text: "Email us using the email address associated with your EduNext SL account." },
@@ -27,11 +36,7 @@ const sections: LegalSection[] = [
             </li>
           ))}
         </ol>
-        {CONTACT.email && (
-          <a className="lp-btn lg-request" href={`mailto:${CONTACT.email}?subject=${subject}`}>
-            <Mail size={18} aria-hidden="true" /> Request account deletion
-          </a>
-        )}
+        <RequestButton />
       </>
     ),
   },
