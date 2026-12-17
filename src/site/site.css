@@ -585,3 +585,19 @@
 @media (prefers-reduced-motion: reduce) {
   .op-skel { animation: none; }
 }
+
+/* Course page: what students say */
+.ud-review-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 34px; margin-top: 14px; padding: 20px; border: 1px solid #e5e7eb; border-radius: 14px; background: #fff; }
+.ud-review-average { display: grid; justify-items: center; gap: 4px; margin: 0; font-size: 13.5px; color: #4b5563; }
+.ud-review-average strong { font-size: 40px; line-height: 1; color: #111827; }
+.ud-review-summary ul, .ud-reviews { list-style: none; margin: 0; padding: 0; }
+.ud-review-summary ul { flex: 1; min-width: 200px; display: grid; gap: 7px; font-size: 13px; color: #374151; }
+.ud-review-summary li { display: grid; grid-template-columns: 48px 1fr 24px; align-items: center; gap: 12px; }
+.ud-review-summary li > :last-child { text-align: right; }
+.ud-review-bar { height: 8px; border-radius: 99px; overflow: hidden; background: #e5e7eb; }
+.ud-review-bar span { display: block; height: 100%; border-radius: inherit; background: #e59819; }
+.ud-review-average .ud-stars, .ud-reviews .ud-stars { color: #e59819; }
+.ud-reviews { display: grid; gap: 14px; margin: 16px 0; }
+.ud-reviews > li { padding: 18px 20px; border: 1px solid #e5e7eb; border-radius: 14px; background: #fff; }
+.ud-review-by { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; font-size: 14.5px; color: #111827; }
+.ud-review-text { margin: 8px 0 0; font-size: 14.5px; line-height: 1.7; color: #374151; white-space: pre-line; overflow-wrap: anywhere; }

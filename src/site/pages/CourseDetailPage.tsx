@@ -25,6 +25,7 @@ import {
 
 import { api, type CourseCard, type CourseDetail, type CourseInstructor } from "../api";
 import { appLink } from "../config";
+import { CourseReviews } from "../CourseReviews";
 import { CourseMedia, CourseThumb, Stars, VideoDialog } from "../courseVisuals";
 import { dateLabel, enrolledLabel, priceLabel } from "../format";
 import { useData, useTitle } from "../hooks";
@@ -227,6 +228,7 @@ function Course({ course: c }: { course: CourseDetail }) {
           <Bullets id="audience-title" title="Who this course is for" items={c.target_audience} />
 
           <Instructor course={c} />
+          <CourseReviews courseId={c.id} />
           {c.instructor && <MoreByTutor current={c} tutor={c.instructor} />}
           <Related current={c} />
         </div>

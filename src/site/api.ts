@@ -52,6 +52,13 @@ export type CourseDetail = CourseCard & {
   outline: { title: string; lessons: { title: string; type: string; type_label: string }[] }[];
 };
 
+/** What a student wrote about a course. `student` is a first name and last initial only. */
+export type CourseReview = { id: string; student: string; rating: number; comment: string; date: string };
+export type CourseReviewPage = Page<CourseReview> & {
+  /** Every rating, with or without feedback. */
+  summary: { average: number | null; count: number; distribution: Record<string, number> };
+};
+
 export type CourseFilters = {
   categories: { name: string; count: number }[];
   levels: string[];
@@ -220,6 +227,7 @@ export const chatApi = {
 export const api = {
   figures: (signal?: AbortSignal) => get<Figures>("/figures/", {}, signal),
   courses: (params: Params, signal?: AbortSignal) => get<Page<CourseCard>>("/courses/", params, signal),
+  reviews: (courseId: string, page = 1, signal?: AbortSignal) => get<CourseReviewPage>(`/courses/${id(courseId)}/reviews/`, { page, page_size: 5 }, signal),
   courseFilters: (signal?: AbortSignal) => get<CourseFilters>("/courses/filters/", {}, signal),
   course: async (courseId: string, signal?: AbortSignal) =>
     (await get<{ course: CourseDetail }>(`/courses/${id(courseId)}/`, {}, signal)).course,
