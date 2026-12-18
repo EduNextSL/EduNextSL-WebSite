@@ -11,6 +11,7 @@ import { useTitle } from "./hooks";
 
 const crumbNames: Record<string, string> = {
   courses: "Courses", tutors: "Tutors", "past-papers": "Past papers", opportunities: "Opportunities", "become-a-tutor": "Become a tutor",
+  news: "News", contact: "Contact us",
 };
 
 export function PageHero({ eyebrow, title, children, actions }: { eyebrow: string; title: string; children?: ReactNode; actions?: ReactNode }) {

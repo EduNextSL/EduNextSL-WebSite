@@ -11,6 +11,10 @@ export const priceLabel = (course: Pick<CourseCard, "is_free" | "price" | "curre
 export const dateLabel = (value: string | null | undefined) =>
   value ? new Date(`${value}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
 
+/** A moment the API gives with its time (such as when news was published), as a date. */
+export const publishedLabel = (value: string | null | undefined) =>
+  value ? new Date(value).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
+
 export const initials = (name: string) =>
   name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]!.toUpperCase()).join("");
 

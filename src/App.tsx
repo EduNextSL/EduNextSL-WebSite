@@ -10,6 +10,9 @@ import TutorsPage from "./site/pages/TutorsPage";
 import TutorDetailPage from "./site/pages/TutorDetailPage";
 import BecomeTutorPage from "./site/pages/BecomeTutorPage";
 import PastPapersPage from "./site/pages/PastPapersPage";
+import NewsPage from "./site/pages/NewsPage";
+import NewsArticlePage from "./site/pages/NewsArticlePage";
+import ContactPage from "./site/pages/ContactPage";
 import OpportunitiesPage from "./site/pages/OpportunitiesPage";
 import OpportunityDetailPage from "./site/pages/OpportunityDetailPage";
 import NotFoundPage from "./site/pages/NotFoundPage";
@@ -29,6 +32,9 @@ function App() {
         <Route path="/tutors/:tutorId" element={<TutorDetailPage />} />
         <Route path="/become-a-tutor" element={<BecomeTutorPage />} />
         <Route path="/past-papers" element={<PastPapersPage />} />
+        <Route path="/news" element={<NewsPage />} />
+        <Route path="/news/:articleId" element={<NewsArticlePage />} />
+        <Route path="/contact" element={<ContactPage />} />
         <Route path="/opportunities" element={<OpportunitiesPage />} />
         <Route path="/opportunities/:opportunityId" element={<OpportunityDetailPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />

@@ -11,14 +11,14 @@ const links = [
   { to: "/#about", label: "About Us" },
   { to: "/courses", label: "Courses" },
   { to: "/opportunities", label: "Opportunities" },
-  { to: "/#services", label: "Services" },
-  { to: "/#contact", label: "Contact" },
+  { to: "/news", label: "News" },
+  { to: "/contact", label: "Contact Us" },
 ];
 
 function isActive(to: string, pathname: string, hash: string) {
   const [path, section] = to.split("#");
   if (section) return pathname === "/" && hash === `#${section}`;
-  if (path === "/") return pathname === "/" && !["#about", "#services", "#contact"].includes(hash);
+  if (path === "/") return pathname === "/" && !["#about", "#services"].includes(hash);
   return pathname === path || pathname.startsWith(`${path}/`);
 }
 

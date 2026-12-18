@@ -110,6 +110,10 @@ export type PastPaperSummary = {
 /** Blank when the administrator has not set it. */
 export type ContactDetails = Record<"email" | "phone" | "location" | "facebook" | "linkedin" | "instagram" | "x", string>;
 
+/** A published news article, as the News page lists it. */
+export type NewsCard = { id: string; title: string; summary: string; category: string; cover: string | null; published_at: string };
+export type NewsArticle = NewsCard & { body: string };
+
 export type Figures = { courses: number; tutors: number; opportunities: number; past_papers: number };
 
 export type Page<T> = { count: number; page: number; page_size: number; total_pages: number; results: T[] };
@@ -244,5 +248,8 @@ export const api = {
   opportunity: async (opportunityId: string, signal?: AbortSignal) =>
     (await get<{ opportunity: OpportunityDetail }>(`/opportunities/${id(opportunityId)}/`, {}, signal)).opportunity,
   pastPapers: (signal?: AbortSignal) => get<PastPaperSummary>("/past-papers/summary/", {}, signal),
+  news: (page: number, signal?: AbortSignal) => get<Page<NewsCard>>("/news/", { page, page_size: 12 }, signal),
+  newsArticle: async (articleId: string, signal?: AbortSignal) =>
+    (await get<{ article: NewsArticle }>(`/news/${id(articleId)}/`, {}, signal)).article,
   sendMessage,
 };
