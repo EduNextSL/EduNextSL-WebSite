@@ -45,8 +45,8 @@ export default function NewsPage() {
       </PageHero>
       <section className="ws-section ws-section-soft">
         <div className="ws-wrap">
-          {news.error ? (
-            <ErrorState message={news.error} onRetry={news.retry} />
+          {news.error || news.missing ? (
+            <ErrorState message={news.error ?? "News is not available right now. Please try again later."} onRetry={news.retry} />
           ) : !news.data ? (
             <Loading label="Loading news" cards={3} />
           ) : news.data.results.length === 0 ? (
