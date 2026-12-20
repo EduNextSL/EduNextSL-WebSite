@@ -45,6 +45,8 @@ function Opportunity({ item }: { item: OpportunityDetail }) {
   useTitle(item.title);
   const deadline = deadlineInfo(item.deadline);
   const workMode = item.work_mode && item.work_mode !== "not_applicable" ? item.work_mode_label : "Not stated";
+  // A scholarship is not work, and where it is held is optional.
+  const scholarship = item.category === "scholarships";
   const viaEduNext = item.application_method === "edunext";
 
   return (
@@ -64,8 +66,8 @@ function Opportunity({ item }: { item: OpportunityDetail }) {
               <h1 id="opportunity-title">{item.title}</h1>
               {item.organisation && <p className="op-header-org">{item.organisation}</p>}
               <dl className="op-fact-grid">
-                <Fact icon={<MapPin size={18} />} label="Location">{item.location || "Not stated"}</Fact>
-                <Fact icon={<Monitor size={18} />} label="Work mode">{workMode}</Fact>
+                {(item.location || !scholarship) && <Fact icon={<MapPin size={18} />} label={scholarship ? "Place of study" : "Location"}>{item.location || "Not stated"}</Fact>}
+                {!scholarship && <Fact icon={<Monitor size={18} />} label="Work mode">{workMode}</Fact>}
                 <Fact icon={<Briefcase size={18} />} label="How to apply">{item.application_method_label || "See below"}</Fact>
                 <Fact icon={<CalendarDays size={18} />} label="Opening date">{item.opening_date ? calendarDate(item.opening_date) : "Open now"}</Fact>
                 <Fact icon={<Clock size={18} />} label="Deadline">

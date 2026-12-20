@@ -152,9 +152,9 @@ function Course({ course: c }: { course: CourseDetail }) {
             <CourseMedia course={c} caption="Preview this course" onPlay={() => setPlaying(true)} />
             <div className="ud-side-body">
               <p className="ud-price">{priceLabel(c)}</p>
-              {c.is_free && <a href={appLink.course(c.id)} className="lp-btn ud-cta">Enrol for free <ArrowRight size={17} aria-hidden="true" /></a>}
+              <a href={appLink.course(c.id)} className="lp-btn ud-cta">{c.is_free ? "Enrol for free" : "Enrol in the app"} <ArrowRight size={17} aria-hidden="true" /></a>
               <a href={appLink.register} className="lp-btn lp-btn-line ud-cta">Create a free account</a>
-              <p className="ud-note">{c.is_free ? "You enrol in the EduNext SL app: log in, or create a free account first." : "Enrolment in paid courses is not open yet."}</p>
+              <p className="ud-note">{c.is_free ? "You enrol in the EduNext SL app: log in, or create a free account first." : "You pay and enrol in the EduNext SL app: log in, or create a free account first. The app tells you if online payment is not open yet."}</p>
               <h2>This course includes:</h2>
               <ul className="ud-includes">
                 {includes.map(({ icon: Icon, text }) => <li key={text}><Icon size={16} aria-hidden="true" /> {text}</li>)}
