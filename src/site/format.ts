@@ -8,6 +8,10 @@ const money = (amount: string, currency: string) => {
 export const priceLabel = (course: Pick<CourseCard, "is_free" | "price" | "currency">) =>
   course.is_free ? "Free" : money(course.price, course.currency);
 
+/** What the course costs with its public discount code, or null without one. */
+export const offerLabel = (course: Pick<CourseCard, "discount" | "currency">) =>
+  course.discount ? (Number(course.discount.price) === 0 ? "Free" : money(course.discount.price, course.currency)) : null;
+
 export const dateLabel = (value: string | null | undefined) =>
   value ? new Date(`${value}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
 

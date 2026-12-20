@@ -17,6 +17,8 @@ export type CourseCard = {
   price: string;
   currency: string;
   is_free: boolean;
+  /** The best public discount code that works for it today. */
+  discount?: { code: string; price: string; percent: number; until: string | null } | null;
   thumbnail_url: string | null;
   /** Public introduction video (YouTube, Vimeo or an .mp4/.webm file), if the course has one. */
   promo_video_url: string | null;

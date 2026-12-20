@@ -6,7 +6,7 @@ import type { CourseCard, OpportunityCard, TutorCard } from "./api";
 import { CourseMedia, Stars, VideoDialog } from "./courseVisuals";
 import { OpportunityBanner } from "./opportunityVisuals";
 import { fileUrl } from "./config";
-import { deadlineInfo, enrolledLabel, initials, priceLabel } from "./format";
+import { deadlineInfo, enrolledLabel, initials, offerLabel, priceLabel } from "./format";
 import { useTitle } from "./hooks";
 
 const crumbNames: Record<string, string> = {
@@ -120,7 +120,14 @@ export function CourseTile({ course }: { course: CourseCard }) {
         </p>
       </div>
       <div className="ws-course-foot">
-        <span className={`ws-course-price${course.is_free ? " ws-free" : ""}`}>{priceLabel(course)}</span>
+        {course.discount ? (
+          <span className="ws-course-price">
+            {offerLabel(course)} <s className="ws-was"><span className="ws-sr">instead of </span>{priceLabel(course)}</s>
+            <span className="ws-code">{course.discount.percent > 0 && `${course.discount.percent}% off `}with code {course.discount.code}</span>
+          </span>
+        ) : (
+          <span className={`ws-course-price${course.is_free ? " ws-free" : ""}`}>{priceLabel(course)}</span>
+        )}
         <span className="ws-enrol" aria-hidden="true">Enrol <ArrowRight size={16} /></span>
       </div>
       <VideoDialog course={playing ? course : null} onClose={() => setPlaying(false)} />

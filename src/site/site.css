@@ -418,6 +418,11 @@
 .ws-course-facts svg { color: var(--ws-muted); }
 .ws-course-foot > span.ws-course-price { font-size: 17px; font-weight: 800; color: var(--ws-ink); }
 .ws-course-foot > span.ws-course-price.ws-free { color: #15803d; }
+.ws-was { margin-left: 4px; font-size: .72em; font-weight: 500; color: #6b7280; }
+.ws-code { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 700; color: #15803d; overflow-wrap: anywhere; }
+.ud-offer { margin: 8px 0 0; border-radius: 8px; background: #ecfdf3; padding: 10px 12px; font-size: 14px; line-height: 1.5; color: #14532d; overflow-wrap: anywhere; }
+.ud-offer span { display: block; font-size: 13px; }
+.ud-code { border: 1px dashed #15803d; border-radius: 5px; padding: 1px 7px; background: #fff; }
 .ws-bestseller { position: absolute; right: 12px; top: 12px; border-radius: 6px; background: #f8c15c; color: #3d2a05; padding: 3px 9px; font-size: 12px; font-weight: 800; letter-spacing: .2px; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
 .ud-badge-best { background: #f8c15c; color: #3d2a05; }
 

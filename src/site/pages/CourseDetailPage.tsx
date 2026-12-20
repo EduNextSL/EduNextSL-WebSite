@@ -27,7 +27,7 @@ import { api, type CourseCard, type CourseDetail, type CourseInstructor } from "
 import { appLink } from "../config";
 import { CourseReviews } from "../CourseReviews";
 import { CourseMedia, CourseThumb, Stars, VideoDialog } from "../courseVisuals";
-import { dateLabel, enrolledLabel, priceLabel } from "../format";
+import { dateLabel, enrolledLabel, offerLabel, priceLabel } from "../format";
 import { useData, useTitle } from "../hooks";
 import { CourseTile, ErrorState, NotFound, TutorAvatar } from "../ui";
 
@@ -151,7 +151,15 @@ function Course({ course: c }: { course: CourseDetail }) {
           <aside className="ud-side" aria-label="Enrolment">
             <CourseMedia course={c} caption="Preview this course" onPlay={() => setPlaying(true)} />
             <div className="ud-side-body">
-              <p className="ud-price">{priceLabel(c)}</p>
+              {c.discount ? (
+                <>
+                  <p className="ud-price">{offerLabel(c)} <s className="ws-was"><span className="ws-sr">instead of </span>{priceLabel(c)}</s></p>
+                  <p className="ud-offer">
+                    {c.discount.percent > 0 && <><strong>{c.discount.percent}% off</strong> </>}with code <strong className="ud-code">{c.discount.code}</strong>
+                    {c.discount.until && <span>Until {dateLabel(c.discount.until)}</span>}
+                  </p>
+                </>
+              ) : <p className="ud-price">{priceLabel(c)}</p>}
               <a href={appLink.course(c.id)} className="lp-btn ud-cta">{c.is_free ? "Enrol for free" : "Enrol in the app"} <ArrowRight size={17} aria-hidden="true" /></a>
               <a href={appLink.register} className="lp-btn lp-btn-line ud-cta">Create a free account</a>
               <p className="ud-note">{c.is_free ? "You enrol in the EduNext SL app: log in, or create a free account first." : "You pay and enrol in the EduNext SL app: log in, or create a free account first. The app tells you if online payment is not open yet."}</p>
