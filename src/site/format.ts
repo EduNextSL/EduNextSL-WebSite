@@ -2,15 +2,23 @@ import type { CourseCard } from "./api";
 
 const money = (amount: string, currency: string) => {
   const value = Number(amount);
-  return `${currency} ${value.toLocaleString("en-GB", { minimumFractionDigits: value % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
+  return `${currency === "SLE" ? "Le" : currency} ${value.toLocaleString("en-GB", { minimumFractionDigits: value % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
 };
 
 export const priceLabel = (course: Pick<CourseCard, "is_free" | "price" | "currency">) =>
   course.is_free ? "Free" : money(course.price, course.currency);
 
-/** What the course costs with its public discount code, or null without one. */
+/** What the course costs with the discount running today, or null without one. */
 export const offerLabel = (course: Pick<CourseCard, "discount" | "currency">) =>
   course.discount ? (Number(course.discount.price) === 0 ? "Free" : money(course.discount.price, course.currency)) : null;
+
+/** "23 hours left at this price!" in the last 30 days of a discount; null before that, without an end, or after it. */
+export function timeLeft(endsAt: string | null | undefined, now = Date.now()) {
+  const minutes = Math.ceil((Date.parse(endsAt ?? "") - now) / 60_000);
+  if (!(minutes > 0) || minutes > 30 * 24 * 60) return null;
+  const [count, unit] = minutes < 60 ? [minutes, "minute"] : minutes < 48 * 60 ? [Math.floor(minutes / 60), "hour"] : [Math.floor(minutes / 1440), "day"];
+  return `${count} ${unit}${count === 1 ? "" : "s"} left at this price!`;
+}
 
 export const dateLabel = (value: string | null | undefined) =>
   value ? new Date(`${value}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";

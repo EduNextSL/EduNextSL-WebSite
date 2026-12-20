@@ -29,7 +29,7 @@ import { CourseReviews } from "../CourseReviews";
 import { CourseMedia, CourseThumb, Stars, VideoDialog } from "../courseVisuals";
 import { dateLabel, enrolledLabel, offerLabel, priceLabel } from "../format";
 import { useData, useTitle } from "../hooks";
-import { CourseTile, ErrorState, NotFound, TutorAvatar } from "../ui";
+import { CourseTile, ErrorState, NotFound, PriceTag, TutorAvatar } from "../ui";
 
 const LESSON: Record<string, LucideIcon> = {
   video: PlayCircle,
@@ -151,15 +151,7 @@ function Course({ course: c }: { course: CourseDetail }) {
           <aside className="ud-side" aria-label="Enrolment">
             <CourseMedia course={c} caption="Preview this course" onPlay={() => setPlaying(true)} />
             <div className="ud-side-body">
-              {c.discount ? (
-                <>
-                  <p className="ud-price">{offerLabel(c)} <s className="ws-was"><span className="ws-sr">instead of </span>{priceLabel(c)}</s></p>
-                  <p className="ud-offer">
-                    {c.discount.percent > 0 && <><strong>{c.discount.percent}% off</strong> </>}with code <strong className="ud-code">{c.discount.code}</strong>
-                    {c.discount.until && <span>Until {dateLabel(c.discount.until)}</span>}
-                  </p>
-                </>
-              ) : <p className="ud-price">{priceLabel(c)}</p>}
+              <p className="ud-price"><PriceTag course={c} /></p>
               <a href={appLink.course(c.id)} className="lp-btn ud-cta">{c.is_free ? "Enrol for free" : "Enrol in the app"} <ArrowRight size={17} aria-hidden="true" /></a>
               <a href={appLink.register} className="lp-btn lp-btn-line ud-cta">Create a free account</a>
               <p className="ud-note">{c.is_free ? "You enrol in the EduNext SL app: log in, or create a free account first." : "You pay and enrol in the EduNext SL app: log in, or create a free account first. The app tells you if online payment is not open yet."}</p>
@@ -332,7 +324,7 @@ function Related({ current }: { current: CourseDetail }) {
                   <li className="ud-chip-kind">{course.course_type_label}</li>
                   {course.duration && <li><Clock size={14} aria-hidden="true" /> {course.duration}</li>}
                   {course.level && <li>{course.level}</li>}
-                  <li className={course.is_free ? "ud-chip-free" : ""}>{priceLabel(course)}</li>
+                  <li className={course.is_free ? "ud-chip-free" : ""}>{offerLabel(course) ?? priceLabel(course)}</li>
                 </ul>
               </div>
               <span className="ud-related-go" aria-hidden="true">View details <ArrowRight size={16} /></span>

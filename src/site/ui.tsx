@@ -1,12 +1,12 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowRight, BarChart3, Briefcase, CalendarDays, Clock, MapPin, Monitor, Star, UserRound, Users } from "lucide-react";
+import { ArrowRight, AlarmClock, BarChart3, Briefcase, CalendarDays, Clock, MapPin, Monitor, Star, UserRound, Users } from "lucide-react";
 
 import type { CourseCard, OpportunityCard, TutorCard } from "./api";
 import { CourseMedia, Stars, VideoDialog } from "./courseVisuals";
 import { OpportunityBanner } from "./opportunityVisuals";
 import { fileUrl } from "./config";
-import { deadlineInfo, enrolledLabel, initials, offerLabel, priceLabel } from "./format";
+import { deadlineInfo, enrolledLabel, initials, offerLabel, priceLabel, timeLeft } from "./format";
 import { useTitle } from "./hooks";
 
 const crumbNames: Record<string, string> = {
@@ -120,14 +120,7 @@ export function CourseTile({ course }: { course: CourseCard }) {
         </p>
       </div>
       <div className="ws-course-foot">
-        {course.discount ? (
-          <span className="ws-course-price">
-            {offerLabel(course)} <s className="ws-was"><span className="ws-sr">instead of </span>{priceLabel(course)}</s>
-            <span className="ws-code">{course.discount.percent > 0 && `${course.discount.percent}% off `}with code {course.discount.code}</span>
-          </span>
-        ) : (
-          <span className={`ws-course-price${course.is_free ? " ws-free" : ""}`}>{priceLabel(course)}</span>
-        )}
+        <span className={`ws-course-price${course.is_free ? " ws-free" : ""}`}><PriceTag course={course} /></span>
         <span className="ws-enrol" aria-hidden="true">Enrol <ArrowRight size={16} /></span>
       </div>
       <VideoDialog course={playing ? course : null} onClose={() => setPlaying(false)} />
@@ -192,5 +185,20 @@ export function OpportunityTile({ item }: { item: OpportunityCard }) {
         <p className="op-view" aria-hidden="true">View details <ArrowRight size={16} /></p>
       </div>
     </article>
+  );
+}
+
+/** The price. With a discount: the new price, the old one crossed out, how much is off and the time left. */
+export function PriceTag({ course }: { course: Pick<CourseCard, "is_free" | "price" | "currency" | "discount"> }) {
+  if (!course.discount) return <>{priceLabel(course)}</>;
+  const left = timeLeft(course.discount.ends_at);
+  return (
+    <span className="ws-offer">
+      <span className="ws-offer-price">
+        {offerLabel(course)} <s><span className="ws-sr">instead of </span>{priceLabel(course)}</s>
+        {course.discount.percent > 0 && <span> {course.discount.percent}% off</span>}
+      </span>
+      {left && <span className="ws-left"><AlarmClock size={15} aria-hidden="true" /> {left}</span>}
+    </span>
   );
 }
