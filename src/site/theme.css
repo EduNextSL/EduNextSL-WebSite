@@ -337,4 +337,5 @@
   .ws-grid.lp-swipe::-webkit-scrollbar { display: none; }
   .ws-grid.lp-swipe > * { flex: 0 0 84%; min-width: 0; scroll-snap-align: start; }
   .ws-grid.lp-swipe > * > * { height: 100%; }
+  .lp .ws-grid.lp-swipe > .th-reveal { height: auto; } /* so every card in the row is as tall as the tallest */
 }

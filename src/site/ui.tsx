@@ -3,10 +3,10 @@ import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, AlarmClock, BarChart3, Briefcase, CalendarDays, Clock, MapPin, Monitor, Star, UserRound, Users } from "lucide-react";
 
 import type { CourseCard, OpportunityCard, TutorCard } from "./api";
-import { CourseMedia, Stars, VideoDialog } from "./courseVisuals";
+import { CourseMedia, VideoDialog } from "./courseVisuals";
 import { OpportunityBanner } from "./opportunityVisuals";
 import { fileUrl } from "./config";
-import { deadlineInfo, enrolledLabel, initials, offerLabel, priceLabel, timeLeft } from "./format";
+import { deadlineInfo, initials, offerLabel, priceLabel, timeLeft } from "./format";
 import { useTitle } from "./hooks";
 
 const crumbNames: Record<string, string> = {
@@ -103,24 +103,26 @@ export function CourseTile({ course }: { course: CourseCard }) {
           <Link to={href} className="ws-stretch" aria-label={`${course.title}, ${course.course_type_label}${course.bestseller ? ", bestseller" : ""}. View details and enrolment.`}>{course.title}</Link>
         </h3>
         <p className="ws-course-summary">{course.subtitle || course.summary}</p>
-        <p className="ws-course-tutor"><UserRound size={15} aria-hidden="true" /> {by}</p>
-        <p className="ws-course-rating">
-          {rated ? (
-            <span aria-label={`Rated ${average.toFixed(1)} out of 5 by ${count} ${count === 1 ? "student" : "students"}`}>
-              <strong>{average.toFixed(1)}</strong> <Stars value={average} size={14} /> <span className="ws-muted">({count.toLocaleString("en-GB")})</span>
-            </span>
-          ) : (
-            <span className="ws-course-new">New course</span>
-          )}
-        </p>
+        <div className="ws-course-by">
+          <p className="ws-course-tutor"><UserRound size={15} aria-hidden="true" /> <span>{by}</span></p>
+          <p className="ws-course-rating">
+            {rated ? (
+              <span aria-label={`Rated ${average.toFixed(1)} out of 5 by ${count} ${count === 1 ? "student" : "students"}`}>
+                <strong>{average.toFixed(1)}</strong> <Star size={14} fill="currentColor" className="ws-star" aria-hidden="true" /> <span className="ws-muted">({count.toLocaleString("en-GB")})</span>
+              </span>
+            ) : (
+              <span className="ws-course-new">New course</span>
+            )}
+          </p>
+        </div>
         <p className="ws-course-facts">
           {course.duration && <span><Clock size={15} aria-hidden="true" /> {course.duration}</span>}
-          <span><Users size={15} aria-hidden="true" /> {enrolledLabel(course.student_count)}</span>
+          <span><Users size={15} aria-hidden="true" /> {course.student_count.toLocaleString("en-GB")} enrolled</span>
           {course.level && <span><BarChart3 size={15} aria-hidden="true" /> {course.level}</span>}
         </p>
       </div>
       <div className="ws-course-foot">
-        <span className={`ws-course-price${course.is_free ? " ws-free" : ""}`}><PriceTag course={course} /></span>
+        <span className={`ws-course-price${course.is_free ? " ws-free" : ""}`}><PriceTag course={course} short /></span>
         <span className="ws-enrol" aria-hidden="true">Enrol <ArrowRight size={16} /></span>
       </div>
       <VideoDialog course={playing ? course : null} onClose={() => setPlaying(false)} />
@@ -189,7 +191,11 @@ export function OpportunityTile({ item }: { item: OpportunityCard }) {
 }
 
 /** The price. With a discount: the new price, the old one crossed out, how much is off and the time left. */
-export function PriceTag({ course }: { course: Pick<CourseCard, "is_free" | "price" | "currency" | "discount"> }) {
+export function PriceTag({ course, short = false }: {
+  course: Pick<CourseCard, "is_free" | "price" | "currency" | "discount">;
+  /** On a card: "6 days left", so the price stays beside Enrol. */
+  short?: boolean;
+}) {
   if (!course.discount) return <>{priceLabel(course)}</>;
   const left = timeLeft(course.discount.ends_at);
   return (
@@ -198,7 +204,7 @@ export function PriceTag({ course }: { course: Pick<CourseCard, "is_free" | "pri
         {offerLabel(course)} <s><span className="ws-sr">instead of </span>{priceLabel(course)}</s>
         {course.discount.percent > 0 && <span> {course.discount.percent}% off</span>}
       </span>
-      {left && <span className="ws-left"><AlarmClock size={15} aria-hidden="true" /> {left}</span>}
+      {left && <span className="ws-left"><AlarmClock size={15} aria-hidden="true" /> {short ? left.replace(" at this price!", "") : left}</span>}
     </span>
   );
 }

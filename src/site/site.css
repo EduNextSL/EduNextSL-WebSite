@@ -408,10 +408,15 @@
 /* Card: tutor, rating, students, price and the Bestseller badge */
 .ws-course-tutor { margin: 10px 0 0; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: #374151; }
 .ws-course-tutor svg { flex: none; color: var(--ws-muted); }
+.ws-course-by { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 4px 10px; }
+.ws-course-by > p { margin: 0; }
+.ws-course-by .ws-course-tutor { min-width: 0; }
+.ws-course-by .ws-course-rating { flex: none; }
+.ws-course-tutor > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ws-course-rating { margin: 6px 0 0; font-size: 14px; color: #374151; }
 .ws-course-rating > span { display: inline-flex; align-items: center; gap: 5px; }
 .ws-course-rating strong { color: #b4690e; }
-.ws-course-rating .ud-stars { color: #e59819; }
+.ws-course-rating .ws-star { color: #e59819; }
 .ws-course-new { display: inline-block; border-radius: 4px; background: #eef2f7; padding: 2px 8px; font-size: 12.5px; font-weight: 700; color: #4b5563; }
 .ws-course-facts { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; color: #4b5563; }
 .ws-course-facts span { display: inline-flex; align-items: center; gap: 5px; }
@@ -421,10 +426,13 @@
 .ws-offer, .ws-offer-price { display: block; }
 .ws-offer-price s, .ws-offer-price > span { margin-left: 4px; font-size: .78em; font-weight: 500; color: #6b7280; }
 .ws-offer-price s, .ws-offer-price > span, .ws-left { white-space: nowrap; }
-/* On a card the discount gets a row of its own, above Enrol. */
+.ws-course-foot { min-height: 58px; }
+/* On a card the discount sits beside Enrol, which moves below it only when the prices are too long. */
 .ws-course-foot:has(.ws-offer) { flex-wrap: wrap; }
-.ws-course-foot:has(.ws-offer) > span { flex: 1 1 100%; justify-content: center; }
-.ws-course-foot:has(.ws-offer) > span:first-child { justify-content: flex-start; }
+.ws-course-foot:has(.ws-offer) > span:first-child { flex: 1000 0 auto; padding: 8px 6px 8px 20px; }
+.ws-course-foot:has(.ws-offer) > .ws-enrol { flex: 1 0 auto; justify-content: center; padding: 8px 14px; }
+.ws-course-foot .ws-offer { line-height: 1.35; }
+.ws-course-foot .ws-left { margin-top: 1px; font-size: 12.5px; }
 .ws-left { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 13px; font-weight: 600; color: #b42318; }
 .ws-left svg { flex: none; }
 .ud-price .ws-offer-price s, .ud-price .ws-offer-price > span { font-size: .58em; }
