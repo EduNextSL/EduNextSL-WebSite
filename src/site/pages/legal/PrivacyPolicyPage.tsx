@@ -22,7 +22,7 @@ const sections: LegalSection[] = [
   {
     id: "cookies",
     title: "Cookies and similar technologies",
-    body: <p>The website may use technologies that are necessary for its operation, security, or user preferences. Your browser can provide controls for cookies and site data. Blocking them may affect some features.</p>,
+    body: <p>The website may use technologies that are necessary for its operation, security, or user preferences. Your browser can provide controls for cookies and site data. Blocking them may affect some features. We count visits and the pages viewed with Vercel Web Analytics, which uses no cookies and does not identify you.</p>,
   },
   {
     id: "service-providers",
