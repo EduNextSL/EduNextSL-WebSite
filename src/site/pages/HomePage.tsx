@@ -9,6 +9,8 @@ import studentCampus from "../../assets/images/Zainab Central University.jpg";
 import { api, type Figures } from "../api";
 import { appLink } from "../config";
 import { useContact } from "../contact";
+import { Stars } from "../courseVisuals";
+import { initials } from "../format";
 import { useData, useTitle } from "../hooks";
 import { Reveal } from "../motion";
 import TeamCarousel from "../TeamCarousel";
@@ -286,14 +288,16 @@ function OurTeam() {
   );
 }
 
-/* ---------- Testimonials: only genuine ones (none yet, so the section is hidden) ---------- */
+/* ---------- What students say: real feedback from course ratings, and any stories added by hand ---------- */
 
 function Testimonials() {
-  if (testimonials.length === 0) return null;
+  const feedback = useData((signal) => api.feedback(signal), "home-feedback");
+  const rows = feedback.data ?? [];
+  if (testimonials.length === 0 && rows.length === 0) return null;
   return (
     <section className="lp-section" aria-labelledby="testimonials-title">
       <div className="lp-wrap">
-        <Heading id="testimonials-title" kicker="Student stories" title="What students say" text="In their own words." />
+        <Heading id="testimonials-title" kicker="Student feedback" title="What students say" text="In their own words, from students who rated their courses on EduNext SL." />
         <div className="ws-grid lp-grid-3">
           {testimonials.map((item) => (
             <figure className="lp-testimonial" key={item.name}>
@@ -302,6 +306,17 @@ function Testimonials() {
               <figcaption>
                 {item.photo && <img src={item.photo} alt="" loading="lazy" />}
                 <span><strong>{item.name}</strong>{item.detail}</span>
+              </figcaption>
+            </figure>
+          ))}
+          {rows.map((item) => (
+            <figure className="lp-testimonial" key={item.id}>
+              <Quote size={28} aria-hidden="true" />
+              <p className="lp-feedback-stars"><Stars value={item.rating} size={16} /><span className="ws-sr">{item.rating} out of 5</span></p>
+              <blockquote>{item.comment}</blockquote>
+              <figcaption>
+                <span className="lp-feedback-avatar" aria-hidden="true">{initials(item.student)}</span>
+                <span><strong>{item.student}</strong><Link to={`/courses/${item.course.id}`}>{item.course.title}</Link></span>
               </figcaption>
             </figure>
           ))}

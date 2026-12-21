@@ -139,6 +139,12 @@
 .lp-testimonial figcaption { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
 .lp-testimonial img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
 .lp-testimonial strong { display: block; color: var(--ink); }
+.lp-testimonial { display: flex; flex-direction: column; }
+.lp-testimonial blockquote { flex: 1; overflow-wrap: anywhere; }
+.lp-feedback-stars { margin: 10px 0 0; color: #e59819; }
+.lp-feedback-avatar { display: grid; flex: none; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #e8f0fb; color: var(--brand); font-weight: 800; }
+.lp-testimonial figcaption a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.lp-testimonial figcaption a:hover { color: var(--brand); }
 
 /* FAQ */
 .lp-faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: start; }
