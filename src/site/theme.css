@@ -39,6 +39,12 @@
 .th-nav-inner { display: flex; align-items: center; gap: 24px; min-height: 76px; }
 .th-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-size: 20px; font-weight: 800; letter-spacing: -.3px; white-space: nowrap; }
 .th-logo img { width: 40px; height: 40px; object-fit: cover; object-position: 50% 35%; border-radius: 10px; border: 1px solid var(--line); }
+/* The header logo, as in the app: the mark on a white tile, the name and "Learning & Careers". */
+.th-header .th-logo-tile { display: flex; flex: none; width: 40px; height: 40px; padding: 2px; border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgba(17,24,39,.06); }
+.th-header .th-logo-tile img { width: 100%; height: 100%; object-fit: contain; border: 0; border-radius: 0; }
+.th-logo-text { display: flex; flex-direction: column; line-height: 1.15; }
+.th-logo-text > span { font-size: 18px; font-weight: 800; color: var(--ink); }
+.th-logo-text small { font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--muted, #6b7280); }
 .th-logo b { color: var(--brand); }
 .th-header nav { margin-left: auto; }
 .th-links { display: flex; align-items: center; gap: 2px; list-style: none; margin: 0; padding: 0; }

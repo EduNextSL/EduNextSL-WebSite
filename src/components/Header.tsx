@@ -30,8 +30,8 @@ export default function Header() {
     <header className="th-header">
       <div className="th-wrap th-nav-inner">
         <Link to="/" className="th-logo" aria-label="EduNext SL home">
-          <img src="/edunextsl.jpg" alt="" width="40" height="40" />
-          <span>EduNext <b>SL</b></span>
+          <span className="th-logo-tile"><img src="/brandmark.png" alt="" width="40" height="40" /></span>
+          <span className="th-logo-text"><span>EduNext SL</span><small>Learning &amp; Careers</small></span>
         </Link>
 
         <nav aria-label="Main">
