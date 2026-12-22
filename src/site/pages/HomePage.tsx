@@ -292,12 +292,13 @@ function OurTeam() {
 
 function Testimonials() {
   const feedback = useData((signal) => api.feedback(signal), "home-feedback");
-  const rows = feedback.data ?? [];
-  if (testimonials.length === 0 && rows.length === 0) return null;
+  const rows = feedback.data?.results ?? [];
+  const stories = feedback.data?.stories ?? [];
+  if (testimonials.length === 0 && stories.length === 0 && rows.length === 0) return null;
   return (
     <section className="lp-section" aria-labelledby="testimonials-title">
       <div className="lp-wrap">
-        <Heading id="testimonials-title" kicker="Student feedback" title="What students say" text="In their own words, from students who rated their courses on EduNext SL." />
+        <Heading id="testimonials-title" kicker="Student feedback" title="What students say" text="In their own words." />
         <div className="ws-grid lp-grid-3">
           {testimonials.map((item) => (
             <figure className="lp-testimonial" key={item.name}>
@@ -305,6 +306,16 @@ function Testimonials() {
               <blockquote>{item.quote}</blockquote>
               <figcaption>
                 {item.photo && <img src={item.photo} alt="" loading="lazy" />}
+                <span><strong>{item.name}</strong>{item.detail}</span>
+              </figcaption>
+            </figure>
+          ))}
+          {stories.map((item) => (
+            <figure className="lp-testimonial" key={item.id}>
+              <Quote size={28} aria-hidden="true" />
+              <blockquote>{item.quote}</blockquote>
+              <figcaption>
+                <span className="lp-feedback-avatar" aria-hidden="true">{initials(item.name)}</span>
                 <span><strong>{item.name}</strong>{item.detail}</span>
               </figcaption>
             </figure>

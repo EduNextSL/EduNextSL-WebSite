@@ -140,7 +140,7 @@
 .lp-testimonial img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
 .lp-testimonial strong { display: block; color: var(--ink); }
 .lp-testimonial { display: flex; flex-direction: column; }
-.lp-testimonial blockquote { flex: 1; overflow-wrap: anywhere; }
+.lp-testimonial blockquote { flex: 1; overflow-wrap: anywhere; white-space: pre-line; }
 .lp-feedback-stars { margin: 10px 0 0; color: #e59819; }
 .lp-feedback-avatar { display: grid; flex: none; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #e8f0fb; color: var(--brand); font-weight: 800; }
 .lp-testimonial figcaption a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }

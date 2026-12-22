@@ -64,6 +64,9 @@ export type CourseReviewPage = Page<CourseReview> & {
 /** Feedback for the home page: a student's 4 or 5 star rating of a published course, in their words. */
 export type StudentFeedback = CourseReview & { course: { id: string; title: string } };
 
+/** A student's words an administrator added with their permission (Admin → Student Quotes). */
+export type StudentStory = { id: string; quote: string; name: string; detail: string };
+
 export type CourseFilters = {
   categories: { name: string; count: number }[];
   levels: string[];
@@ -238,7 +241,7 @@ export const chatApi = {
 
 export const api = {
   figures: (signal?: AbortSignal) => get<Figures>("/figures/", {}, signal),
-  feedback: async (signal?: AbortSignal) => (await get<{ results: StudentFeedback[] }>("/feedback/", {}, signal)).results,
+  feedback: (signal?: AbortSignal) => get<{ results: StudentFeedback[]; stories?: StudentStory[] }>("/feedback/", {}, signal),
   contact: (signal?: AbortSignal) => get<ContactDetails>("/contact/", {}, signal),
   courses: (params: Params, signal?: AbortSignal) => get<Page<CourseCard>>("/courses/", params, signal),
   reviews: (courseId: string, page = 1, signal?: AbortSignal) => get<CourseReviewPage>(`/courses/${id(courseId)}/reviews/`, { page, page_size: 5 }, signal),
