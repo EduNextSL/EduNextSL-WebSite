@@ -15,7 +15,7 @@ import { useData, useTitle } from "../hooks";
 import { Reveal } from "../motion";
 import TeamCarousel from "../TeamCarousel";
 import { faq } from "../faq";
-import { team } from "../team";
+import { loadTeam } from "../team";
 import { testimonials } from "../testimonials";
 import { CourseTile, Empty, ErrorState, Loading, OpportunityTile } from "../ui";
 
@@ -269,9 +269,10 @@ function WhyChoose() {
   );
 }
 
-/* ---------- Our team (hidden until real members are listed in team.ts) ---------- */
+/* ---------- Our team (from Admin → Our Team; hidden while nobody is listed) ---------- */
 
 function OurTeam() {
+  const team = useData(() => loadTeam(), "team").data ?? [];
   if (team.length === 0) return null;
   return (
     <section className="lp-section lp-team-section" id="team" aria-labelledby="team-title">

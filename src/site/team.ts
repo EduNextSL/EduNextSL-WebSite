@@ -1,19 +1,15 @@
+import { api } from "./api";
+import { fileUrl } from "./config";
+
 /**
- * The EduNext SL team, shown in the "Our team" section of the home page.
- *
- * Replace the sample entries with the real team: name, role, and optionally a photo (put the
- * file in `public/team/` and write "/team/file-name.jpg"; a portrait photo looks best) and links
- * to their LinkedIn, Facebook or X profiles.
- * Remove `sample: true` from each real entry.
- *
- * Sample entries are only shown while developing (`npm run dev`), with a "Sample" tag. A
- * production build leaves them out, so made-up people never reach the live website; while no real
- * entries exist, the section is not shown there at all.
+ * The EduNext SL team, shown in the "Our team" section of the home page and beside the chat.
+ * Administrators add, order and hide people in the app (Admin → Our Team); while nobody is listed
+ * the section is not shown.
  */
 export type TeamMember = {
   name: string;
   role: string;
-  /** e.g. "/team/fatmata-kamara.jpg". Without one, the card shows the person's initials. */
+  /** Without one, the card shows the person's initials. */
   photo?: string;
   linkedin?: string;
   facebook?: string;
@@ -22,19 +18,24 @@ export type TeamMember = {
   sample?: boolean;
 };
 
-const members: TeamMember[] = [
-  {
-    name: "Newton Tamba Sam",
-    role: "Backend Developer",
-    photo: "/team/newton-tamba-sam.jpg",
-    linkedin: "https://www.linkedin.com/in/newton-tamba-sam-848a28275/",
-  },
-  {
-    name: "Moriba Sahr Kondeh",
-    role: "Frontend Developer",
-    photo: "/team/moriba-sahr-kondeh.jpg",
-    linkedin: "https://www.linkedin.com/in/moriba-sahr-kondeh-116369296/",
-  },
-];
+let loading: Promise<TeamMember[]> | null = null;
 
-export const team: TeamMember[] = members.filter((member) => !member.sample || import.meta.env.DEV);
+/** The team, loaded once per visit for every part of the page that shows it. */
+export function loadTeam(): Promise<TeamMember[]> {
+  loading ??= api.team().then(
+    (rows) =>
+      rows.map((row) => ({
+        name: row.name,
+        role: row.role,
+        photo: fileUrl(row.photo) ?? undefined,
+        linkedin: row.linkedin || undefined,
+        facebook: row.facebook || undefined,
+        x: row.x || undefined,
+      })),
+    (error: unknown) => {
+      loading = null; // try again next time
+      throw error;
+    },
+  );
+  return loading;
+}

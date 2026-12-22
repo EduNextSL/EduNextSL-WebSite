@@ -5,7 +5,8 @@ import { api, ChatGone, chatApi, SendError, type ChatKey, type ChatThread } from
 import { appLink } from "./config";
 import { useContact } from "./contact";
 import { helpArticles as articlesFor } from "./faq";
-import { team } from "./team";
+import { useData } from "./hooks";
+import { loadTeam } from "./team";
 import "./chat.css";
 
 /**
@@ -91,6 +92,7 @@ const replyWay = (contact: Contact) =>
   contact.email ? `by email at ${contact.email}` : `by calling you on ${contact.phone}`;
 
 function Avatars() {
+  const team = useData(() => loadTeam(), "team").data ?? [];
   const people = team.filter((member) => member.photo).slice(0, 3);
   return (
     <span className="ec-avatars" aria-hidden="true">

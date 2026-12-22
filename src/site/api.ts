@@ -241,6 +241,8 @@ export const chatApi = {
 
 export const api = {
   figures: (signal?: AbortSignal) => get<Figures>("/figures/", {}, signal),
+  team: async (signal?: AbortSignal) =>
+    (await get<{ results: { id: string; name: string; role: string; photo: string | null; linkedin: string; facebook: string; x: string }[] }>("/team/", {}, signal)).results,
   feedback: (signal?: AbortSignal) => get<{ results: StudentFeedback[]; stories?: StudentStory[] }>("/feedback/", {}, signal),
   contact: (signal?: AbortSignal) => get<ContactDetails>("/contact/", {}, signal),
   courses: (params: Params, signal?: AbortSignal) => get<Page<CourseCard>>("/courses/", params, signal),
