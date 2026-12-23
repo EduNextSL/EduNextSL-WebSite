@@ -205,6 +205,8 @@
 .ws-course-foot { display: flex; align-items: stretch; justify-content: space-between; border-top: 1px solid #f1f3f6; font-size: 14.5px; }
 .ws-course-foot > span:first-child { display: flex; align-items: center; padding: 12px 20px; color: var(--ws-muted); }
 .ws-enrol { pointer-events: none; display: flex; align-items: center; gap: 6px; padding: 12px 20px; background: #eff6ff; color: var(--ws-blue); font-weight: 700; transition: background .2s; }
+.ws-enrol-closed { background: #fef2f2; color: #b91c1c; }
+.ws-course:hover .ws-enrol-closed { background: #fee2e2; }
 .ws-course:hover .ws-enrol { background: #dbeafe; }
 .ws-enrol svg { transition: transform .2s; }
 .ws-course:hover .ws-enrol svg { transform: translateX(2px); }
@@ -280,6 +282,9 @@
 .ud-price { margin: 0; font-size: 30px; font-weight: 800; color: var(--ws-ink); }
 .ud-cta { width: 100%; justify-content: center; margin-top: 12px; box-sizing: border-box; min-height: 48px; }
 .ud-note { margin: 12px 0 0; text-align: center; font-size: 12.5px; line-height: 1.5; color: #6b7280; }
+.ud-apply { margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; background: #fffbeb; color: #78350f; font-size: 14px; line-height: 1.5; }
+.ud-apply strong { display: block; }
+.ud-apply-closed { background: #fef2f2; color: #7f1d1d; }
 .ud .ud-side h2 { margin: 20px 0 0; font-size: 16px; font-weight: 800; color: var(--ws-ink); }
 .ud-includes { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; font-size: 14px; color: #374151; }
 .ud-includes li { display: flex; align-items: center; gap: 10px; }

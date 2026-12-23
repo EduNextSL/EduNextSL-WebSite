@@ -6,7 +6,7 @@ import type { CourseCard, OpportunityCard, TutorCard } from "./api";
 import { CourseMedia, VideoDialog } from "./courseVisuals";
 import { OpportunityBanner } from "./opportunityVisuals";
 import { fileUrl } from "./config";
-import { deadlineInfo, initials, offerLabel, priceLabel, timeLeft } from "./format";
+import { applicationState, deadlineInfo, initials, offerLabel, priceLabel, timeLeft } from "./format";
 import { useTitle } from "./hooks";
 
 const crumbNames: Record<string, string> = {
@@ -93,6 +93,7 @@ export function CourseTile({ course }: { course: CourseCard }) {
   const [playing, setPlaying] = useState(false);
   const href = `/courses/${course.id}`;
   const { average, count } = course.rating;
+  const applications = applicationState(course);
   const rated = average !== null && count > 0;
   const by = course.tutor?.name || course.tutor_name || course.provider || "EduNext SL";
   return (
@@ -100,7 +101,7 @@ export function CourseTile({ course }: { course: CourseCard }) {
       <div className="ws-course-media"><CourseMedia course={course} onPlay={() => setPlaying(true)} /></div>
       <div className="ws-course-body">
         <h3>
-          <Link to={href} className="ws-stretch" aria-label={`${course.title}, ${course.course_type_label}${course.bestseller ? ", bestseller" : ""}. View details and enrolment.`}>{course.title}</Link>
+          <Link to={href} className="ws-stretch" aria-label={`${course.title}, ${course.course_type_label}${course.bestseller ? ", bestseller" : ""}${applications === "closed" ? ", applications closed" : ""}. View details and enrolment.`}>{course.title}</Link>
         </h3>
         <p className="ws-course-summary">{course.subtitle || course.summary}</p>
         <div className="ws-course-by">
@@ -123,7 +124,7 @@ export function CourseTile({ course }: { course: CourseCard }) {
       </div>
       <div className="ws-course-foot">
         <span className={`ws-course-price${course.is_free ? " ws-free" : ""}`}><PriceTag course={course} short /></span>
-        <span className="ws-enrol" aria-hidden="true">Enrol <ArrowRight size={16} /></span>
+        <span className={`ws-enrol${applications === "closed" ? " ws-enrol-closed" : ""}`} aria-hidden="true">{applications === "closed" ? "Closed" : applications === "soon" ? "Opens soon" : "Enrol"} <ArrowRight size={16} /></span>
       </div>
       <VideoDialog course={playing ? course : null} onClose={() => setPlaying(false)} />
     </article>

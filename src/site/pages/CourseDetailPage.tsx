@@ -27,7 +27,7 @@ import { api, type CourseCard, type CourseDetail, type CourseInstructor } from "
 import { appLink } from "../config";
 import { CourseReviews } from "../CourseReviews";
 import { CourseMedia, CourseThumb, Stars, VideoDialog } from "../courseVisuals";
-import { dateLabel, enrolledLabel, lessonStart, offerLabel, priceLabel } from "../format";
+import { applicationState, dateLabel, enrolledLabel, lessonStart, offerLabel, priceLabel } from "../format";
 import { useData, useTitle } from "../hooks";
 import { CourseTile, ErrorState, NotFound, PriceTag, TutorAvatar } from "../ui";
 
@@ -77,6 +77,8 @@ function Course({ course: c }: { course: CourseDetail }) {
   const lessons = c.outline.reduce((total, section) => total + section.lessons.length, 0);
   const quizzes = c.outline.flatMap((section) => section.lessons).filter((lesson) => lesson.type === "quiz").length;
   const allOpen = c.outline.length > 0 && open.size === c.outline.length;
+  const applications = applicationState(c);
+  const { applications_open_at: opens, applications_close_at: closes } = c.schedule ?? {};
   const live = c.course_type === "live_class";
   const when = c.schedule?.date ? dateLabel(c.schedule.date) : "";
   const time = c.schedule?.start_time ? `${c.schedule.start_time.slice(0, 5)}${c.schedule.end_time ? `–${c.schedule.end_time.slice(0, 5)}` : ""}` : "";
@@ -152,9 +154,18 @@ function Course({ course: c }: { course: CourseDetail }) {
             <CourseMedia course={c} caption="Preview this course" onPlay={() => setPlaying(true)} />
             <div className="ud-side-body">
               <p className="ud-price"><PriceTag course={c} /></p>
-              <a href={appLink.course(c.id)} className="lp-btn ud-cta">{c.is_free ? "Enrol for free" : "Enrol in the app"} <ArrowRight size={17} aria-hidden="true" /></a>
+              {applications === "closed" ? (
+                <p className="ud-apply ud-apply-closed"><strong>Applications closed</strong> This course is not accepting new students.</p>
+              ) : applications === "soon" ? (
+                <p className="ud-apply"><strong>Not open yet</strong> Applications open {lessonStart(opens!)}.</p>
+              ) : (
+                <>
+                  <a href={appLink.course(c.id)} className="lp-btn ud-cta">{c.is_free ? "Enrol for free" : "Enrol in the app"} <ArrowRight size={17} aria-hidden="true" /></a>
+                  {closes && <p className="ud-note">Applications close {lessonStart(closes)}.</p>}
+                </>
+              )}
               <a href={appLink.register} className="lp-btn lp-btn-line ud-cta">Create a free account</a>
-              <p className="ud-note">{c.is_free ? "You enrol in the EduNext SL app: log in, or create a free account first." : "You pay and enrol in the EduNext SL app: log in, or create a free account first. The app tells you if online payment is not open yet."}</p>
+              {applications === "open" && <p className="ud-note">{c.is_free ? "You enrol in the EduNext SL app: log in, or create a free account first." : "You pay and enrol in the EduNext SL app: log in, or create a free account first. The app tells you if online payment is not open yet."}</p>}
               <h2>This course includes:</h2>
               <ul className="ud-includes">
                 {includes.map(({ icon: Icon, text }) => <li key={text}><Icon size={16} aria-hidden="true" /> {text}</li>)}

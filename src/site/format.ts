@@ -34,6 +34,14 @@ export const lessonStart = (value: string) => {
   return `${day.replace(",", "")} at ${at.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" })} GMT`;
 };
 
+/** Whether students can join a live class now. Courses without these times are always open. */
+export function applicationState(course: Pick<CourseCard, "schedule">, now = Date.now()): "soon" | "open" | "closed" {
+  const { applications_open_at: opens, applications_close_at: closes } = course.schedule ?? {};
+  if (closes && now >= Date.parse(closes)) return "closed";
+  if (opens && now < Date.parse(opens)) return "soon";
+  return "open";
+}
+
 export const initials = (name: string) =>
   name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]!.toUpperCase()).join("");
 

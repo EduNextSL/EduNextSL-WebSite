@@ -32,7 +32,7 @@ export type CourseCard = {
   student_count: number;
   /** Among the courses with the most students (the server decides; see catalogue/services.py). */
   bestseller: boolean;
-  schedule: null | { date: string | null; format: string; host?: string; start_time?: string | null; end_time?: string | null };
+  schedule: null | { date: string | null; format: string; host?: string; start_time?: string | null; end_time?: string | null; /** Live classes: students can join between these times. */ applications_open_at?: string | null; applications_close_at?: string | null };
 };
 
 export type CourseInstructor = TutorCard & {
