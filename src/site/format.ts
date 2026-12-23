@@ -27,6 +27,13 @@ export const dateLabel = (value: string | null | undefined) =>
 export const publishedLabel = (value: string | null | undefined) =>
   value ? new Date(value).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
 
+/** When a lesson is held: "Thu 31 January 2030 at 10:00 GMT". Sierra Leone keeps GMT all year. */
+export const lessonStart = (value: string) => {
+  const at = new Date(value);
+  const day = at.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  return `${day.replace(",", "")} at ${at.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" })} GMT`;
+};
+
 export const initials = (name: string) =>
   name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]!.toUpperCase()).join("");
 

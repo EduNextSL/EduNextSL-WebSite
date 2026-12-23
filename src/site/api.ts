@@ -51,7 +51,7 @@ export type CourseDetail = CourseCard & {
   target_audience: string[];
   /** False when students who complete the course get no certificate. */
   has_certificate?: boolean;
-  outline: { title: string; lessons: { title: string; type: string; type_label: string }[] }[];
+  outline: { title: string; lessons: { title: string; type: string; type_label: string; starts_at?: string | null }[] }[];
 };
 
 /** What a student wrote about a course. `student` is a first name and last initial only. */

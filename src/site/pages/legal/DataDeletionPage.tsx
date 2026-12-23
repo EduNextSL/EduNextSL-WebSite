@@ -27,7 +27,8 @@ const sections: LegalSection[] = [
     title: "How to request account deletion",
     body: (
       <>
-        <p>If you no longer wish to use EduNext SL, you can request deletion of your account by contacting our support team through the email address below.</p>
+        <p>Students can delete their own account in the app: sign in, open Settings, then Privacy &amp; Security, and choose Delete my account. It happens at once.</p>
+        <p>If you cannot sign in, or you have another kind of account, ask our support team through the email address below.</p>
         <ol className="lg-steps">
           {steps.map((step, index) => (
             <li key={step.title}>
@@ -47,13 +48,13 @@ const sections: LegalSection[] = [
       <div className="lg-split">
         <div className="lg-note">
           <span aria-hidden="true"><Trash2 size={20} /></span>
-          <p>Once your request is verified and approved, we will delete or anonymize personal information associated with your account, subject to applicable legal and administrative retention requirements.</p>
+          <p>When you delete your account, or once your request is verified and approved, we will delete or anonymize personal information associated with your account, subject to applicable legal and administrative retention requirements.</p>
         </div>
         <div className="lg-note">
           <span aria-hidden="true"><Database size={20} /></span>
           <div>
             <h3>Data that may be retained</h3>
-            <p>Certain records may need to be retained where required by law, for legitimate security purposes, or to resolve outstanding obligations. Such data will only be retained as permitted by applicable requirements.</p>
+            <p>We keep payment records, and certificates you earned with your name on them, so that they can still be checked. Certain other records may need to be retained where required by law, for legitimate security purposes, or to resolve outstanding obligations. Such data will only be retained as permitted by applicable requirements.</p>
           </div>
         </div>
       </div>

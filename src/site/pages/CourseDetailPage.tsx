@@ -27,7 +27,7 @@ import { api, type CourseCard, type CourseDetail, type CourseInstructor } from "
 import { appLink } from "../config";
 import { CourseReviews } from "../CourseReviews";
 import { CourseMedia, CourseThumb, Stars, VideoDialog } from "../courseVisuals";
-import { dateLabel, enrolledLabel, offerLabel, priceLabel } from "../format";
+import { dateLabel, enrolledLabel, lessonStart, offerLabel, priceLabel } from "../format";
 import { useData, useTitle } from "../hooks";
 import { CourseTile, ErrorState, NotFound, PriceTag, TutorAvatar } from "../ui";
 
@@ -203,7 +203,10 @@ function Course({ course: c }: { course: CourseDetail }) {
                           return (
                             <li key={`${lesson.title}-${position}`}>
                               <Icon size={16} aria-hidden="true" />
-                              <span className="ud-lesson">{lesson.title}</span>
+                              <span className="ud-lesson">
+                                {lesson.title}
+                                {lesson.starts_at && <small className="ud-lesson-start">Starts {lessonStart(lesson.starts_at)}</small>}
+                              </span>
                               <span className="ud-count">{lesson.type_label}</span>
                             </li>
                           );
