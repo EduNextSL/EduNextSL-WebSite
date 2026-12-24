@@ -482,6 +482,9 @@
 .lg-text { margin-top: 12px; font-size: 15.5px; line-height: 1.8; color: #374151; }
 .lg-text p { margin: 0; }
 .lg-text p + p { margin-top: 12px; }
+.lg-text p + ul, .lg-text ul + p { margin-top: 12px; }
+.lg-text ul { margin: 0; padding-left: 22px; list-style: disc; }
+.lg-text ul li + li { margin-top: 6px; }
 .lg-text a, .lg-help a { color: var(--ws-blue); font-weight: 700; }
 
 .lg-steps { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 14px; }
